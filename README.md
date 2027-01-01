@@ -4,9 +4,11 @@
 
 **4P3X AI™ · Kyzel Kreates™**  ·  Obsidian beta 4  ·  [MIT licence](LICENSE)
 
-**Water and carbon dioxide both have three atoms. Why is one bent and the other straight?** In lesson 11, turn the two models, then open the bond angle diagrams. See what changes when you tilt the model and what stays the same.
+**[Play ChemQuest now](https://kyzelkreates.github.io/4P3X-ChemQuest/)** · **[Solve this week’s molecular mystery](https://kyzelkreates.github.io/4P3X-ChemQuest/explore.html#mystery)**
 
-**[Play ChemQuest now](https://kyzelkreates.github.io/4P3X-ChemQuest/)** · [Weekly mystery](https://github.com/kyzelkreates/4P3X-ChemQuest/discussions/3) · [Teacher pack](ChemQuest-Teacher-Pack.pdf)
+**Three atoms, two shapes.** Why is water bent and carbon dioxide straight? In lesson 11, turn both models and check the bond angles. [Discuss the two shapes on GitHub](https://github.com/kyzelkreates/4P3X-ChemQuest/discussions/3).
+
+[Teacher pack (PDF)](ChemQuest-Teacher-Pack.pdf) · [Teacher pack (plain text)](ChemQuest-Teacher-Pack.txt) · [Explore the models and films](https://kyzelkreates.github.io/4P3X-ChemQuest/explore.html)
 
 **[Download ChemQuest for offline use](https://github.com/kyzelkreates/4P3X-ChemQuest/releases/download/v1.0.0-beta.4/ChemQuest-Obsidian-beta4.html)** · [Watch the 60-second trailer](https://github.com/kyzelkreates/4P3X-ChemQuest/releases/download/v1.0.0-beta.4/ChemQuest-Trailer-60s.mp4) · [Release notes](https://github.com/kyzelkreates/4P3X-ChemQuest/releases/tag/v1.0.0-beta.4)
 

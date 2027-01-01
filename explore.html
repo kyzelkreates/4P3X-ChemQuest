@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChemQuest™ Community Edition | 30 free 3D chemistry lessons</title>
+  <meta name="description" content="Explore 17 molecular models in 30 free chemistry lessons. Play in your browser, save the whole course offline or try this week’s molecular mystery.">
+  <meta name="author" content="4P3X AI™ · Kyzel Kreates™">
+  <meta name="theme-color" content="#09090f">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://kyzelkreates.github.io/4P3X-ChemQuest/explore.html">
+  <link rel="icon" href="cq-mark.svg" type="image/svg+xml">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ChemQuest™ Community Edition · Chemistry in 3D">
+  <meta property="og:url" content="https://kyzelkreates.github.io/4P3X-ChemQuest/explore.html">
+  <meta property="og:description" content="Why is water bent and carbon dioxide straight? Try 30 free lessons, 17 interactive models and a weekly molecular mystery.">
+  <meta property="og:image" content="https://kyzelkreates.github.io/4P3X-ChemQuest/cq-social.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Carbon dioxide in a straight line beside a bent water molecule. Both contain three atoms.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://kyzelkreates.github.io/4P3X-ChemQuest/cq-social.jpg">
+  <meta name="twitter:title" content="ChemQuest™ · 30 free chemistry lessons">
+  <meta name="twitter:description" content="Rotate molecules, compare bond angles and solve this week’s mystery.">
+  <link rel="stylesheet" href="cq-obsidian.css">
+  <script defer src="cq-experience.js"></script>
+</head>
+<body itemscope itemtype="https://schema.org/LearningResource">
+  <meta itemprop="name" content="ChemQuest Community Edition">
+  <meta itemprop="inLanguage" content="en-GB">
+  <meta itemprop="isAccessibleForFree" content="true">
+  <meta itemprop="learningResourceType" content="Interactive chemistry lessons">
+  <meta itemprop="about" content="Molecular geometry and covalent bonding">
+  <a class="skip" href="#main">Skip to lessons</a>
+  <header class="wrap" id="top">
+    <a href="#top" class="logo" aria-label="ChemQuest Community Edition, top of page">
+      <img src="cq-mark.svg" alt="" width="49" height="49">
+      <span><strong>ChemQuest<sup>™</sup></strong><small>Community Edition</small></span>
+    </a>
+    <nav aria-label="Explore">
+      <a href="#mystery">Weekly mystery</a>
+      <a href="#teachers">Teachers</a>
+      <a href="#help">Help test</a>
+      <a class="external" href="https://github.com/kyzelkreates/4P3X-ChemQuest">GitHub <span aria-hidden="true">↗︎</span></a>
+    </nav>
+  </header>
+  <main class="wrap" id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="intro">
+        <p class="tag status">Free to play <span>·</span> Beta 4</p>
+        <h1 id="headline">Explore chemistry <em>in 3D.</em></h1>
+        <p class="lead" itemprop="description">Turn a molecule, tap an atom and see how the bonds fit together. Try all 30 ChemQuest™ lessons without an account.</p>
+        <div class="buttons">
+          <a class="action" href="./"><span class="play" aria-hidden="true"></span>Play ChemQuest</a>
+          <a class="action outline" href="index.html" download="ChemQuest-Obsidian-beta4.html">Save offline <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="note">One HTML file · 99 kB · Open in a browser with JavaScript</p>
+      </div>
+      <div class="preview">
+        <div class="viewer">
+          <img id="main-model" fetchpriority="high" src="cq-water.webp" width="990" height="694" alt="Water · H₂O · Bent">
+        </div>
+        <p id="model-caption" aria-live="polite">H₂O   /   Bent</p>
+        <div id="switches" aria-label="Preview a model" role="group" hidden>
+          <button data-model="water" aria-pressed="true">Water</button>
+          <button data-model="ammonia" aria-pressed="false">Ammonia</button>
+          <button data-model="ethanol" aria-pressed="false">Ethanol</button>
+        </div>
+      </div>
+    </section>
+    <ul class="stats" aria-label="Inside the course">
+      <li><strong>30</strong>short lessons</li>
+      <li><strong>17</strong>molecular models</li>
+      <li><strong>60</strong>self-check questions</li>
+    </ul>
+    <section id="mystery" class="section" aria-labelledby="mystery-title">
+      <p class="tag">A new question every Monday · UTC</p>
+      <h2 id="mystery-title">Weekly molecular mystery</h2>
+      <div id="quiz" hidden>
+        <div class="card puzzle">
+          <div id="comparison"></div>
+          <div class="solve">
+            <div class="meta"><strong id="lesson"></strong><span id="dates"></span></div>
+            <h3 id="prompt"></h3>
+            <div id="choices" role="group" aria-labelledby="prompt"></div>
+            <p id="reply" role="status" tabindex="-1" aria-live="polite"></p>
+            <button class="plain" id="reveal">Reveal the answer</button>
+            <div id="support" hidden>
+              <button class="plain" id="retry">Try again</button>
+              <p><a id="jump" href="./"></a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <noscript>
+        <p>Turn on JavaScript for this week’s question, or try this example from lesson 11.</p>
+        <details><summary>Which is linear, water or carbon dioxide?</summary><p>Carbon dioxide is linear at 180°. The angle in water is about 104.5°.</p></details>
+      </noscript>
+    </section>
+    <section class="section" id="teachers" aria-labelledby="use">
+      <div class="feature">
+        <div>
+          <p class="tag">For teachers and learners</p>
+          <h2 id="use">Where did the angle go?</h2>
+          <p class="lead">Open <strong>Lessons → 11</strong> and switch from carbon dioxide to water. Rotate the model until the angle seems to disappear. Has the molecule changed, or just your view?</p>
+          <p>Open <strong>Bond angle and model notes</strong> to compare the two angles. The diagrams show the bonds in their own plane, even as the 3D view turns.</p>
+          <div class="buttons">
+            <a class="action" href="ChemQuest-Teacher-Pack.pdf">Teacher pack <span>PDF</span></a>
+            <a class="link" href="ChemQuest-Teacher-Pack.txt">Plain text version ↓</a>
+          </div>
+          <details>
+            <summary>What else can I teach?</summary>
+            <p>Choose any of six topics. Each contains five short lessons and two checks per lesson.</p>
+            <ol class="topics">
+              <li>Atoms and formulas</li><li>Covalent bonds</li>
+              <li>Molecular shapes</li><li>Polarity and attractions</li>
+              <li>Carbon chemistry</li><li>Amounts and mass</li>
+            </ol>
+          </details>
+          <details>
+            <summary>How do offline lessons work?</summary>
+            <p>Choose <strong>Save offline</strong>. Open the saved HTML file in a current browser with JavaScript enabled. Try it in aeroplane mode before your session. Progress stays in that browser when storage is available. Moving the file or clearing browser data can remove progress.</p>
+            <p>Use the arrow keys to turn a focused model, Enter to identify atoms and Home to reset the view. <strong>Listen</strong> needs an installed local English voice. Pronunciation can vary.</p>
+          </details>
+        </div>
+        <figure class="movie">
+          <video controls playsinline preload="none" width="540" height="960" poster="cq-short-cover.webp" aria-label="Water from another angle, 15 seconds. English narration and open captions.">
+            <source src="cq-short.mp4" type="video/mp4">
+            <track kind="captions" label="English" srclang="en" src="cq-english.vtt">
+            <a href="cq-short.mp4">Download the film</a>
+          </video>
+          <figcaption>15 seconds · Narrated by Emma</figcaption>
+          <details><summary>Read the transcript</summary>
+            <p>Same three atoms. Same molecule. Turn water sideways. Where did the angle go? Only your view changed. The angle stayed the same. Explore chemistry with ChemQuest.</p>
+          </details>
+        </figure>
+      </div>
+    </section>
+    <section class="section" id="help" aria-labelledby="help-title">
+      <p class="tag">Adult volunteers</p>
+      <h2 id="help-title">Help test one lesson</h2>
+      <p class="lead">These are simplified teaching models. Independent scientific review and testing on physical devices are still open.</p>
+      <div class="pair">
+        <article class="card">
+          <p class="tag">01 / Science</p>
+          <h3>Check the chemistry</h3>
+          <p>Choose a lesson and check both models, the explanation and the answers against a reliable reference. Share the lesson number, your finding and the source.</p>
+          <a class="link" href="https://github.com/kyzelkreates/4P3X-ChemQuest/issues/1">Join the science review ↗︎</a>
+          <a class="secondary" href="https://github.com/kyzelkreates/4P3X-ChemQuest/issues/new?template=science.yml">File a science report</a>
+        </article>
+        <article class="card">
+          <p class="tag">02 / Devices</p>
+          <h3>Try a phone or tablet</h3>
+          <p>Finish one lesson offline, rotate the screen and reopen the same file. Did the tick survive? Tell us the browser, operating system and what happened.</p>
+          <a class="link" href="https://github.com/kyzelkreates/4P3X-ChemQuest/issues/2">Join the device test ↗︎</a>
+          <a class="secondary" href="https://github.com/kyzelkreates/4P3X-ChemQuest/issues/new?template=device.yml">File a device report</a>
+        </article>
+      </div>
+      <p class="contact">Teaching lesson 11? <a href="https://github.com/kyzelkreates/4P3X-ChemQuest/discussions/3">Discuss the shapes of water and carbon dioxide on GitHub</a>.</p>
+      <p class="contact">Prefer email? Write to <a href="mailto:contact@kyzelkreates.co.uk">contact@kyzelkreates.co.uk</a>. Leave out personal details, pupil data and device identifiers. Send sensitive findings by email only.</p>
+    </section>
+    <section id="films" class="section" aria-labelledby="films-title">
+      <p class="tag">Media and downloads</p>
+      <h2 id="films-title">More from ChemQuest</h2>
+      <p>Download the five captioned films from the GitHub release.</p>
+      <ul class="film-list">
+        <li><a href="https://github.com/kyzelkreates/4P3X-ChemQuest/releases/download/v1.0.0-beta.4/ChemQuest-Trailer-60s.mp4">Launch trailer <span>60s</span></a></li>
+        <li><a href="https://github.com/kyzelkreates/4P3X-ChemQuest/releases/download/v1.0.0-beta.4/ChemQuest-Demo-30s.mp4">Lesson demo <span>30s</span></a></li>
+        <li><a href="https://github.com/kyzelkreates/4P3X-ChemQuest/releases/download/v1.0.0-beta.4/ChemQuest-Short-15s.mp4">Water short <span>15s</span></a></li>
+        <li><a href="https://github.com/kyzelkreates/4P3X-ChemQuest/releases/download/v1.0.0-beta.4/ChemQuest-Offline-20s.mp4">Offline demo <span>20s</span></a></li>
+        <li><a href="https://github.com/kyzelkreates/4P3X-ChemQuest/releases/download/v1.0.0-beta.4/ChemQuest-Community-30s.mp4">Volunteer invitation <span>30s</span></a></li>
+      </ul>
+      <div class="downloads">
+        <a href="https://github.com/kyzelkreates/4P3X-ChemQuest/releases/download/v1.0.0-beta.4/ChemQuest-Community-Education-Press-Kit.pdf">Education press kit (PDF)</a>
+        <a href="https://github.com/kyzelkreates/4P3X-ChemQuest/releases/download/v1.0.0-beta.4/ChemQuest-Community-Beta4-Media.zip">Media pack (55 MB ZIP)</a>
+        <a href="https://github.com/kyzelkreates/4P3X-ChemQuest/releases/tag/v1.0.0-beta.4">Release notes</a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>4P3X AI™ · Kyzel Kreates™</span>
+    <a itemprop="license" href="https://github.com/kyzelkreates/4P3X-ChemQuest/blob/v1.0.0-beta.4/LICENSE">Community Edition · MIT licence</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>
