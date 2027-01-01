@@ -1,0 +1,3010 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-B+sQkhjBcgJPIRVGBgaJkrvV5UfYVMnkn0RbCtRHf5g='; style-src 'sha256-ItiAYOhUmkpJKTSw/vjoyhzWcQDFGIg5cH9jptDxSzU='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'"
+    />
+    <meta name="author" content="4P3X AI™ · Kyzel Kreates™" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#07080b" />
+    <title>4P3X ChemQuest™ · Community Edition</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        color-scheme: dark;
+        --paper: #07080b;
+        --panel: #111217;
+        --line: #30313b;
+        --ink: #e7e8f0;
+        --muted: #b0afc1;
+        --gold: #f0cc83;
+        --green: #a6ff64;
+        --purple: #c08dff;
+        --red: #ff939f;
+        --dark: #11091c;
+        --accent: var(--purple);
+        --ice: var(--green);
+        --action: linear-gradient(125deg, #c5ff81, #92f753 55%, #affb85);
+        --violet: linear-gradient(115deg, #ae73ff, #d3a9ff);
+        --glass: linear-gradient(135deg, #1b1b25, #101016 78%);
+      }
+      body {
+        margin: 0;
+        background-color: var(--paper);
+        min-height: 100vh;
+        background-image:
+          radial-gradient(ellipse at 78% 0, #28183c88, transparent 38rem),
+          radial-gradient(ellipse at left 66%, #27163752, transparent 39rem);
+        color: var(--ink);
+        font:
+          17px/1.55 system-ui,
+          -apple-system,
+          sans-serif;
+      }
+      main,
+      header,
+      footer {
+        width: 93%;
+        max-width: 1190px;
+        margin: auto;
+      }
+      main {
+        padding: 25px 0 18px;
+      }
+      .top {
+        background: #08080de6;
+        border-bottom: 1px solid var(--line);
+      }
+      header,
+      .row,
+      nav,
+      footer,
+      .brand,
+      .meta,
+      .control,
+      .info,
+      .toolset,
+      .seg {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      header,
+      .row,
+      nav,
+      footer,
+      .info {
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      header {
+        padding: 15px 0;
+      }
+      .brand {
+        gap: 11px;
+      }
+      .brand > svg {
+        height: 46px;
+        width: 46px;
+      }
+      .brand b {
+        display: block;
+        line-height: 1.17;
+        letter-spacing: -1px;
+        font-size: 23px;
+      }
+      .brand span,
+      #unit {
+        color: var(--gold);
+      }
+      .brand small {
+        display: block;
+        font-size: 10px;
+        letter-spacing: 2px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      sup {
+        font-size: 0.45em;
+        vertical-align: top;
+        display: inline-block;
+        margin-top: 3px;
+      }
+      small,
+      .eyebrow {
+        font:
+          700 12px/1.4 ui-monospace,
+          monospace;
+        letter-spacing: 1.35px;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      button {
+        appearance: none;
+        background: linear-gradient(135deg, #22232d, #181820);
+        color: inherit;
+        font: 620 15px/1.32 system-ui;
+        border: 1px solid #4e4d5d;
+        border-radius: 12px;
+        min-height: 45px;
+        padding: 10px 15px;
+        cursor: pointer;
+        max-width: 100%;
+        touch-action: manipulation;
+        overflow-wrap: anywhere;
+      }
+      button:disabled {
+        cursor: default;
+      }
+      button:enabled:hover,
+      summary:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        background: #2a1e3b;
+      }
+      :focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 3px;
+      }
+      h1:focus,
+      h2:focus {
+        outline: 0;
+      }
+      button:active:enabled {
+        transform: translateY(1px);
+      }
+      button[aria-pressed='true'],
+      .go,
+      #menu {
+        background: var(--action);
+        color: var(--dark);
+        border-color: transparent;
+      }
+      #menu {
+        background: var(--violet);
+        margin-left: 12px;
+      }
+      #menu:hover,
+      .go:hover {
+        color: var(--dark);
+        filter: brightness(1.09);
+      }
+      svg {
+        display: block;
+        flex-shrink: 0;
+      }
+      .control {
+        display: inline-flex;
+        justify-content: center;
+        gap: 8px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(30px, 3.3vw, 46px);
+        line-height: 1.12;
+        letter-spacing: -1.6px;
+      }
+      h2 {
+        font-size: 22px;
+        line-height: 1.3;
+        margin: 8px 0 17px;
+        letter-spacing: -0.5px;
+      }
+      .progress {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 3px 10px;
+        align-items: center;
+        font-weight: 650;
+        font-size: 14px;
+      }
+      .progress small {
+        color: var(--muted);
+        font-size: 10px;
+      }
+      progress {
+        appearance: none;
+        grid-column: 1/-1;
+        background: #30313b;
+        border: none;
+        border-radius: 10px;
+        overflow: hidden;
+        height: 6px;
+        width: 150px;
+        accent-color: var(--green);
+      }
+      progress::-webkit-progress-bar {
+        background: #30313b;
+      }
+      progress::-webkit-progress-value {
+        background: var(--action);
+        border-radius: 10px;
+      }
+      .heading {
+        margin-bottom: 23px;
+        flex-wrap: nowrap;
+        gap: 18px;
+      }
+      #unit {
+        display: block;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+      }
+      #listen {
+        flex-shrink: 0;
+        color: #d9b9ff;
+        background: linear-gradient(125deg, #302044, #211829);
+        border-color: #775396;
+        border-radius: 26px;
+        padding: 10px 18px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr);
+        gap: 24px;
+        align-items: start;
+      }
+      .lab,
+      article {
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: radial-gradient(ellipse at top right, #3521535c, transparent 65%), var(--glass);
+        box-shadow:
+          inset 0 1px #ffffff0d,
+          0 12px 32px #0004;
+        min-width: 0;
+      }
+      .lab {
+        color: white;
+        overflow: hidden;
+        background: #101017;
+        border: 1px solid #433756;
+        box-shadow: 0 16px 38px #0005;
+      }
+      .scene {
+        position: relative;
+        isolation: isolate;
+        background: radial-gradient(ellipse at 50% 51%, #382653 0, #1c162c 44%, #0e0e16 79%);
+        padding: 17px 20px 0;
+      }
+      .scene:before {
+        position: absolute;
+        content: '';
+        inset: 0;
+        z-index: -1;
+        opacity: 0.5;
+        background:
+          linear-gradient(#d3a9ff11 1px, transparent 1px),
+          linear-gradient(90deg, #d3a9ff11 1px, transparent 1px);
+        background-size: 34px 34px;
+        background-position: center;
+      }
+      .scene small {
+        color: var(--ice);
+      }
+      #formula {
+        font-size: 26px;
+        letter-spacing: 0.4px;
+        line-height: 1.25;
+      }
+      #shape {
+        font-size: 14px;
+        color: #c6c2d7;
+      }
+      #viewStyle {
+        border-radius: 25px;
+        padding: 9px 13px;
+      }
+      .lab button {
+        color: #f0eef7;
+        background: #ffffff07;
+        border-color: #c6afdf59;
+        font-size: 14px;
+      }
+      .lab button:enabled:hover,
+      .lab summary:hover {
+        background: #332448;
+        color: white;
+        border-color: var(--purple);
+      }
+      .lab button[aria-pressed='true'] {
+        background: var(--violet);
+        color: var(--dark);
+        border-color: transparent;
+      }
+      .lab :focus-visible {
+        outline-color: var(--gold);
+      }
+      .stage {
+        position: relative;
+        margin: 0 -9px;
+      }
+      canvas {
+        width: 100%;
+        height: clamp(270px, 25vw, 335px);
+        display: block;
+        touch-action: pinch-zoom;
+        cursor: grab;
+        position: relative;
+        z-index: 1;
+      }
+      canvas:active {
+        cursor: grabbing;
+      }
+      .stage:before {
+        content: '';
+        position: absolute;
+        inset: 4% 0;
+        background: radial-gradient(ellipse closest-side, #130a2050 0, transparent 85%);
+      }
+      .stage:after {
+        position: absolute;
+        bottom: 0;
+        left: 14%;
+        width: 72%;
+        height: 9%;
+        content: '';
+        background: radial-gradient(ellipse closest-side, #020207bf, transparent);
+      }
+      .reticle {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        color: #d6b2ff;
+        opacity: 0.28;
+      }
+      #legend {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        color: #e7e8f0;
+        min-height: 32px;
+        padding: 6px 0 10px;
+      }
+      #legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      #legend i {
+        border-radius: 50%;
+        display: block;
+        width: 11px;
+        height: 11px;
+        box-shadow:
+          inset 0 1px 2px #ffffff7f,
+          inset 0 -1px 2px #0005;
+        border: 1px solid #ffffff50;
+      }
+      #inspect {
+        font-size: 14px;
+        padding: 0 3px 12px;
+        color: #c0bbd0;
+        text-align: center;
+      }
+      #switch {
+        flex-wrap: nowrap;
+        gap: 4px;
+        background: #07070dd9;
+        border-radius: 14px;
+        padding: 4px;
+        border: 1px solid #c5a7e545;
+      }
+      #switch button {
+        flex: 1 1 0;
+        padding: 7px;
+        border-color: transparent;
+        background: transparent;
+        min-height: 44px;
+      }
+      #switch button[aria-pressed='true'] {
+        color: var(--dark);
+        background: var(--action);
+        box-shadow: 0 2px 8px #04102330;
+      }
+      #switch button[aria-pressed='false']:hover {
+        background: #322440;
+      }
+      .toolset {
+        gap: 7px;
+        padding: 13px 20px;
+        justify-content: center;
+        background: linear-gradient(#0e0e16, #15141c);
+      }
+      .toolset button {
+        flex: 1;
+        padding: 9px 6px;
+        min-width: 0;
+      }
+      .toolset button:last-child {
+        flex: 0 0 45px;
+      }
+      .lab details {
+        padding: 0 20px;
+        border-top: 1px solid #d8c2ff29;
+      }
+      .lab summary {
+        color: #d2cddd;
+        font-size: 14px;
+      }
+      .lab p {
+        color: #c9c5d6;
+        font-size: 15px;
+        margin: 0 0 14px;
+      }
+      #insight {
+        color: #fff;
+      }
+      article {
+        padding: clamp(19px, 2.3vw, 33px);
+      }
+      article p {
+        margin: 11px 0 18px;
+      }
+      .investigation {
+        background: linear-gradient(115deg, #2f2043, #1f192c 85%);
+        box-shadow: inset 0 0 0 1px #b37dfa45;
+        padding: 16px 19px;
+        border-radius: 15px;
+        margin-bottom: 20px;
+      }
+      .investigation small {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      #task {
+        font-weight: 580;
+        margin: 8px 0 0;
+        color: #f1ecf8;
+      }
+      #idea {
+        color: #d4d3df;
+      }
+      #phase {
+        color: var(--green);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      #phase:before {
+        content: '';
+        display: block;
+        width: 24px;
+        height: 6px;
+        border-radius: 3px;
+        background: linear-gradient(90deg, var(--green) 46%, transparent 46% 54%, #575366 54%);
+      }
+      #phase.second:before {
+        background: linear-gradient(90deg, var(--green) 46%, transparent 46% 54%, var(--green) 54%);
+      }
+      #answers {
+        counter-reset: letter;
+      }
+      #answers button {
+        display: flex;
+        gap: 13px;
+        align-items: center;
+        width: 100%;
+        text-align: left;
+        margin-top: 9px;
+        padding: 11px 14px;
+        counter-increment: letter;
+        min-height: 53px;
+      }
+      #answers button:before {
+        content: counter(letter, upper-alpha);
+        background: #383542;
+        border-radius: 8px;
+        min-width: 29px;
+        text-align: center;
+        color: #efeaf6;
+        font: 700 14px/29px system-ui;
+      }
+      #answers button[aria-pressed='true']:before {
+        content: '✓';
+        color: var(--green);
+        background: #182413;
+      }
+      #answers .miss {
+        color: #ffc6ce;
+        background: #351923;
+        border-color: #9e5165;
+      }
+      #answers .miss:before {
+        content: '×';
+        color: #ffd7db;
+        background: #702b3a;
+      }
+      #feedback {
+        font-weight: 550;
+        color: var(--gold);
+        font-size: 16px;
+      }
+      #feedback.ok {
+        color: var(--green);
+      }
+      #feedback:empty {
+        margin: 0;
+      }
+      nav {
+        margin: 0 0 15px;
+      }
+      nav button:disabled {
+        color: #9c9aaa;
+        background: #101016;
+        border-color: #302f39;
+      }
+      footer {
+        font-size: 13px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        padding: 14px 0 24px;
+      }
+      summary {
+        cursor: pointer;
+        padding: 12px 0;
+        font-size: 15px;
+        font-weight: 550;
+        color: var(--muted);
+      }
+      #notice:not(:empty),
+      #speechStatus:not(:empty) {
+        background: #342716;
+        color: #ffe0a5;
+        border-radius: 12px;
+        padding: 10px;
+        margin: 0 0 12px;
+      }
+      .bottom {
+        margin: 20px 0 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+        gap: 24px;
+      }
+      .bottom details {
+        font-size: 15px;
+      }
+      #clear {
+        margin: 12px 0;
+        color: var(--red);
+      }
+      dialog:not([open]) {
+        display: none;
+      }
+      dialog {
+        width: min(94%, 620px);
+        background: var(--panel);
+        border: 1px solid #514167;
+        border-radius: 20px;
+        color: inherit;
+        padding: 0 20px 20px;
+        max-height: 88vh;
+        overscroll-behavior: contain;
+      }
+      dialog .row {
+        position: sticky;
+        top: 0;
+        background: var(--panel);
+        padding: 16px 0;
+        border-bottom: 1px solid var(--line);
+        z-index: 1;
+      }
+      dialog::backdrop {
+        background: #030108cf;
+      }
+      #list button {
+        width: 100%;
+        text-align: left;
+        margin: 3px 0;
+      }
+      #list button[aria-current] {
+        border-color: var(--accent);
+        background: #302243;
+        color: #f1e8ff;
+      }
+      #list h2 {
+        font-size: 17px;
+        color: var(--accent);
+        margin-top: 18px;
+      }
+      body.expanded {
+        overflow: hidden;
+      }
+      .expanded .lab {
+        position: fixed;
+        z-index: 4;
+        inset: 0;
+        border-radius: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: auto;
+        overscroll-behavior: contain;
+      }
+      .expanded .scene {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        padding: 20px max(4%, 12px) 0;
+      }
+      .expanded .stage {
+        flex: 1;
+        min-height: 145px;
+      }
+      .expanded canvas {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+      }
+      .expanded .toolset,
+      .expanded #switch {
+        width: 100%;
+        max-width: 690px;
+        margin: auto;
+      }
+      .expanded .lab details {
+        display: none;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 960px) {
+        .grid,
+        .bottom {
+          gap: 14px;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+        .toolset {
+          padding: 12px;
+          gap: 5px;
+        }
+        .toolset button {
+          gap: 4px;
+        }
+        .scene {
+          padding: 15px 13px 0;
+        }
+      }
+      @media (max-width: 775px) {
+        .grid,
+        .bottom {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .bottom {
+          gap: 0;
+        }
+        .bottom nav {
+          grid-row: 1;
+          margin-bottom: 5px;
+        }
+        main,
+        header,
+        footer {
+          width: 92%;
+        }
+        header {
+          padding: 12px 0;
+        }
+        main {
+          padding: 18px 0;
+        }
+        .heading {
+          margin-bottom: 16px;
+          gap: 9px;
+        }
+        .brand b {
+          font-size: 19px;
+        }
+        .brand small {
+          font-size: 9px;
+          letter-spacing: 1px;
+        }
+        .brand > svg {
+          width: 36px;
+          height: 36px;
+        }
+        .brand {
+          gap: 7px;
+        }
+        #menu {
+          margin: 0;
+          font-size: 14px;
+          padding: 8px 11px;
+        }
+        .progress {
+          display: flex;
+          flex-direction: column;
+          gap: 3px;
+          font-size: 13px;
+        }
+        .progress small {
+          display: none;
+        }
+        progress {
+          width: 54px;
+          order: 2;
+        }
+        canvas {
+          height: clamp(210px, 56vw, 310px);
+        }
+        h1 {
+          font-size: clamp(25px, 6vw, 35px);
+          letter-spacing: -0.95px;
+        }
+        #unit {
+          font-size: 11px;
+          letter-spacing: 0.6px;
+          margin-bottom: 4px;
+        }
+        article,
+        .lab {
+          border-radius: 19px;
+        }
+        article {
+          padding: 16px;
+        }
+        #listen {
+          padding: 9px 12px;
+          font-size: 14px;
+        }
+        article p {
+          font-size: 16px;
+        }
+        #inspect {
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 490px) {
+        .brand > svg {
+          width: 33px;
+          height: 33px;
+        }
+        .meta,
+        header {
+          gap: 7px;
+        }
+        #menu svg,
+        #listen svg {
+          display: none;
+        }
+        #menu {
+          padding: 9px;
+        }
+        #formula {
+          font-size: 23px;
+        }
+        #shape {
+          font-size: 13px;
+        }
+        .toolset button:not(:last-child) svg {
+          display: none;
+        }
+        #viewStyle {
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 370px) {
+        .brand b {
+          font-size: 17px;
+        }
+        .brand > svg {
+          display: none;
+        }
+        #legend {
+          gap: 7px;
+        }
+        #legend span {
+          font-size: 12px;
+        }
+        #listen {
+          padding: 6px 9px;
+        }
+        #viewStyle {
+          padding: 8px;
+          font-size: 12px;
+        }
+      }
+      @media (max-height: 500px) and (orientation: landscape) {
+        .expanded .lab {
+          display: grid;
+          grid-template-columns: 1fr 84px;
+        }
+        .expanded .toolset {
+          flex-direction: column;
+          align-items: stretch;
+          padding: 4px;
+        }
+        .expanded .scene {
+          padding: 8px 14px 6px;
+        }
+        .expanded .toolset button {
+          flex: initial;
+        }
+        .expanded .toolset button:not(:last-child) svg,
+        .expanded #inspect {
+          display: none;
+        }
+        .expanded #legend {
+          padding: 2px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        button:active:enabled {
+          transform: none;
+        }
+      }
+      #angleCard {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        border-radius: 16px;
+        background: #08080e;
+        padding: 12px;
+        margin: 10px 0 18px;
+        border: 1px solid #ffffff18;
+      }
+      #anglePlot {
+        width: 52%;
+        max-width: 285px;
+      }
+      #anglePlot svg {
+        width: 100%;
+        height: auto;
+      }
+      figcaption {
+        flex: 1;
+        color: #c9c5d6;
+        font-size: 14px;
+      }
+      figcaption > * {
+        display: block;
+      }
+      figcaption small {
+        color: var(--ice);
+      }
+      #degrees {
+        color: white;
+        font-size: 26px;
+        font-weight: 600;
+        line-height: 1.25;
+      }
+      #angleName {
+        font-weight: 700;
+        color: var(--ink);
+      }
+      @media (max-width: 415px) {
+        #angleCard {
+          gap: 6px;
+          padding: 9px;
+        }
+        figcaption {
+          font-size: 12px;
+        }
+        figcaption small {
+          font-size: 10px;
+        }
+      }
+      @media (max-width: 890px) and (min-width: 776px) {
+        .toolset button:not(:last-child) svg {
+          display: none;
+        }
+      }
+      @media (max-width: 346px) {
+        .toolset button {
+          font-size: 13px;
+          padding: 7px 3px;
+        }
+      }
+      #score {
+        color: var(--green);
+      }
+      #listen:enabled:hover {
+        border-color: var(--purple);
+        background: #39264e;
+      }
+      #next {
+        border-color: #705791;
+        color: #e9d6ff;
+        background: linear-gradient(125deg, #302044, #211829);
+      }
+      #next:hover {
+        border-color: var(--purple);
+      }
+      #question,
+      #title {
+        color: #f4f4fa;
+      }
+      .lab button[aria-pressed='true']:hover {
+        background: var(--violet);
+        color: var(--dark);
+        filter: brightness(1.04);
+      }
+      #switch button[aria-pressed='true']:hover {
+        background: var(--action);
+        color: var(--dark);
+        filter: brightness(1.04);
+      }
+      #menu:hover {
+        background: var(--violet);
+        color: var(--dark);
+      }
+      .go:enabled:hover {
+        background: var(--action);
+        color: var(--dark);
+      }
+      #angleName,
+      #degrees {
+        color: #f4f3fc;
+      }
+      progress::-moz-progress-bar {
+        background: var(--green);
+      }
+      ::selection {
+        background: #c08dff;
+        color: #11091c;
+      }
+      hr {
+        border: 0;
+        border-top: 1px solid var(--line);
+        margin: 22px 0;
+      }
+      #licence {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      #licenceBox[open] {
+        flex-basis: 100%;
+      }
+      #angleName {
+        color: #f4f3fc;
+      }
+      dialog button {
+        scroll-margin-top: 85px;
+      }
+      #answers button:disabled {
+        -webkit-text-fill-color: currentColor;
+        opacity: 1;
+      }
+      #lab canvas:focus-visible {
+        outline-offset: -3px;
+      }
+      @supports not (height: clamp(200px, 30vw, 400px)) {
+        canvas {
+          height: 240px;
+        }
+        article {
+          padding: 18px;
+        }
+        h1 {
+          font-size: 30px;
+        }
+        dialog {
+          width: 94%;
+          max-width: 620px;
+        }
+        .grid > article {
+          margin-top: 14px;
+        }
+        .toolset button + button,
+        .meta > * + *,
+        .brand > div {
+          margin-left: 6px;
+        }
+        .control svg {
+          margin-right: 4px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <header>
+        <div class="brand" aria-label="4P3X AI™ · Kyzel Kreates™" role="group">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <rect width="48" height="48" rx="15" fill="#221831" />
+            <path d="M10 31 24 16 38 31" fill="none" stroke="#c08dff" stroke-width="3.4" />
+            <circle cx="24" cy="16" r="8" fill="#a6ff64" />
+            <circle cx="10" cy="31" r="5" fill="#fff" />
+            <circle cx="38" cy="31" r="5" fill="#fff" />
+          </svg>
+          <div>
+            <b><span>4P3X</span> ChemQuest<sup>™</sup></b
+            ><small>Community edition</small>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="progress">
+            <small>Completed</small><strong id="score" aria-live="polite"></strong
+            ><progress aria-label="Lessons complete" max="30" value="0"></progress>
+          </div>
+          <button class="control" id="menu">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 6C8 3 5 4 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3 0-6-1-10 2v14" />
+            </svg>
+            Lessons
+          </button>
+        </div>
+      </header>
+    </div>
+    <main>
+      <div id="notice" role="status"></div>
+      <div class="row heading">
+        <div>
+          <small id="unit"></small>
+          <h1 id="title" tabindex="-1"></h1>
+        </div>
+        <button class="control" id="listen">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 9h4l5-5v16l-5-5H3z M16 8q3 4 0 8 M19 5q6 7 0 14" />
+          </svg>
+          <span id="voiceLabel">Listen</span>
+        </button>
+      </div>
+      <div id="speechStatus" role="status"></div>
+      <div class="grid">
+        <section class="lab" id="lab" aria-label="Molecule viewer">
+          <div class="scene">
+            <div class="row">
+              <div>
+                <strong id="formula"></strong>
+                <div id="shape"></div>
+              </div>
+              <button id="viewStyle" class="control" aria-pressed="false">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M15 6a6 6 0 1 1-12 0 6 6 0 1 1 12 0M14 11a6 6 0 1 1-5 4M19 6a5 5 0 0 1 1 8"
+                  />
+                </svg>
+                Space fill
+              </button>
+            </div>
+            <div class="stage">
+              <svg
+                class="reticle"
+                viewBox="0 0 450 300"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+              >
+                <circle cx="225" cy="150" r="139" stroke-dasharray="1 6" />
+                <circle cx="225" cy="150" r="132" opacity=".35" />
+                <path
+                  d="M225 3v13m0 268v13M75 150h16m268 0h16M16 18H4v12m430-12h12v12M16 282H4v-12m430 12h12v-12"
+                />
+              </svg>
+              <canvas role="img" aria-describedby="description inspect" tabindex="0"></canvas>
+            </div>
+            <div id="legend" aria-label="Atom counts"></div>
+            <div id="inspect" role="status"></div>
+            <div class="row" id="switch" role="group" aria-label="Compare molecules"></div>
+          </div>
+          <div class="toolset">
+            <button class="control" id="turn">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M18 14l3-3 2 3 M21 12c0-7-18-7-18 0 0 5 10 6 14 4" />
+              </svg>
+              Turn</button
+            ><button class="control" id="tilt">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M16 6l-3-3 3-2 M12 3c-7 0-7 18 0 18 5 0 6-10 4-14" />
+              </svg>
+              Tilt
+            </button>
+            <button class="control" id="reset">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 11a9 9 0 1 1 2 7M3 4v7h7" />
+              </svg>
+              Reset</button
+            ><button class="control" id="labels" aria-pressed="true" aria-label="Show atom labels">
+              Labels
+            </button>
+            <button class="control" id="expand" aria-label="Expand viewer" title="Expand viewer">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" />
+              </svg>
+            </button>
+          </div>
+          <details>
+            <summary id="notesTitle">Model notes</summary>
+            <p id="insight"></p>
+            <figure id="angleCard" hidden>
+              <div id="anglePlot" aria-hidden="true"></div>
+              <figcaption>
+                <small>Model angle</small><strong id="degrees"></strong><span id="angleName"></span
+                ><span>Lines show directions in the bond plane. Use the 3D view to count rods.</span>
+              </figcaption>
+            </figure>
+            <p id="description"></p>
+            <p>
+              Drag or use arrow keys to rotate. Select a sphere to identify it. Solid rods show shared
+              pairs. Ozone also uses dashed marks. Space fill shows overlapping atoms and hides bonds.
+              Enter cycles through the atoms when the model has keyboard focus. Home restores the
+              starting angle. Sizes and distances are illustrative. Lone pairs are hidden.
+            </p>
+          </details>
+        </section>
+        <article>
+          <div class="investigation">
+            <small
+              ><svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M2 12q10-16 20 0-10 16-20 0M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0" />
+              </svg>
+              Investigate</small
+            >
+            <p id="task"></p>
+          </div>
+          <p id="idea"></p>
+          <hr />
+          <div aria-live="polite">
+            <small id="phase"></small>
+            <h2 id="question" tabindex="-1"></h2>
+          </div>
+          <div id="answers"></div>
+          <p role="status" id="feedback"></p>
+          <button class="go" id="advance" hidden></button>
+        </article>
+      </div>
+      <div class="bottom">
+        <details>
+          <summary>Progress, privacy and speech</summary>
+          <p>
+            The app saves the last lesson and completed lessons. Progress stays in this browser or app
+            when storage is available. Moving the file or clearing data can lose it. Listen uses an
+            installed local English voice if available. Try in aeroplane mode. Simulations only. Beta
+            content awaits independent review.
+          </p>
+          <button id="clear">Clear Community progress</button>
+        </details>
+        <nav><button id="prev">← Previous</button><button id="next">Next lesson →</button></nav>
+      </div>
+    </main>
+    <footer>
+      4P3X AI™ · Kyzel Kreates™ <span>Community Edition · 1.0.0-beta.4</span>
+      <details id="licenceBox">
+        <summary>MIT licence</summary>
+        <div id="licence">
+          MIT License Copyright (c) 2027 Kyzel Kreates™ Permission is hereby granted, free of charge,
+          to any person obtaining a copy of this software and associated documentation files (the
+          "Software"), to deal in the Software without restriction, including without limitation the
+          rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the
+          Software, and to permit persons to whom the Software is furnished to do so, subject to the
+          following conditions: The above copyright notice and this permission notice shall be included
+          in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS",
+          WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+          OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+          THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+          IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+          SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+        </div>
+      </details>
+    </footer>
+    <dialog id="catalog" aria-labelledby="catalogTitle">
+      <div class="row">
+        <b id="catalogTitle">Lesson library</b><button id="closeMenu">Close</button>
+      </div>
+      <div id="list"></div>
+    </dialog>
+    <script id="lessons" type="application/json">
+      [
+        {
+          "title": "Inside a water molecule",
+          "compare": ["water", "peroxide"],
+          "activity": "Count the hydrogen atoms (H), then switch to hydrogen peroxide and count the oxygen atoms (O).",
+          "explanation": "A small number after a symbol counts atoms of that element. With no number, count one. Water has two hydrogen atoms and one oxygen atom.",
+          "checks": [
+            {
+              "question": "How many atoms are in one water molecule?",
+              "answer": "Three",
+              "distractors": ["Two", "Four"]
+            },
+            {
+              "question": "Which element has an extra atom in the peroxide model?",
+              "answer": "Oxygen",
+              "distractors": ["Hydrogen", "Both"]
+            }
+          ]
+        },
+        {
+          "title": "Element or compound?",
+          "compare": ["oxygen", "water"],
+          "activity": "Look for different element symbols in each model.",
+          "explanation": "An elemental substance contains one kind of atom, even if its molecules contain several atoms. A compound joins atoms of different elements chemically.",
+          "checks": [
+            {
+              "question": "Which model shows a compound?",
+              "answer": "Water",
+              "distractors": ["Oxygen", "Both"]
+            },
+            {
+              "question": "What makes oxygen an element here?",
+              "answer": "Only O atoms",
+              "distractors": ["It has a bond", "It has two atoms"]
+            }
+          ]
+        },
+        {
+          "title": "Reading a formula",
+          "compare": ["methane", "ammonia"],
+          "activity": "Rotate both models and count the hydrogens around each centre.",
+          "explanation": "In methane, the symbol C stands for carbon and the four belongs to H. In ammonia, N stands for nitrogen and the three belongs to H.",
+          "checks": [
+            {
+              "question": "How many hydrogen atoms surround carbon in methane?",
+              "answer": "Four",
+              "distractors": ["Five", "One"]
+            },
+            {
+              "question": "How many atoms are in one ammonia molecule?",
+              "answer": "Four",
+              "distractors": ["Three", "Five"]
+            }
+          ]
+        },
+        {
+          "title": "Pairs of atoms",
+          "compare": ["hydrogen", "chloride"],
+          "activity": "Compare the symbols on the two ends of each bond.",
+          "explanation": "Diatomic means two atoms per molecule. A pair can contain matching atoms or two different elements. The two letters Cl form a single symbol for chlorine.",
+          "checks": [
+            {
+              "question": "Which molecules are diatomic?",
+              "answer": "Both",
+              "distractors": ["Only hydrogen", "Only hydrogen chloride"]
+            },
+            {
+              "question": "Which molecule contains two different elements?",
+              "answer": "Hydrogen chloride",
+              "distractors": ["Hydrogen", "Neither"]
+            }
+          ]
+        },
+        {
+          "title": "Two forms of oxygen",
+          "compare": ["oxygen", "ozone"],
+          "activity": "Count oxygen atoms and compare the outlines. In ozone the two links are equivalent. Dashed lines show the extra bonding shared across both links.",
+          "explanation": "Allotropes are different forms of the same element in the same physical state. Oxygen gas and ozone gas differ in molecular structure and properties.",
+          "checks": [
+            {
+              "question": "How many atoms form an ozone molecule?",
+              "answer": "Three",
+              "distractors": ["Two", "Six"]
+            },
+            {
+              "question": "Which change keeps the element the same?",
+              "answer": "Oxygen to ozone",
+              "distractors": ["Oxygen to water", "Oxygen to methane"]
+            }
+          ]
+        },
+        {
+          "title": "Shared pairs",
+          "compare": ["hydrogen", "water"],
+          "activity": "Compare the links in hydrogen and water. Count each link once.",
+          "explanation": "In a single covalent bond two atoms share one pair of electrons. Two single bonds in water account for four bonding electrons. Lone pairs are hidden.",
+          "checks": [
+            {
+              "question": "How many electrons are in one shared pair?",
+              "answer": "Two",
+              "distractors": ["One", "Four"]
+            },
+            {
+              "question": "How many single bonds are drawn in water?",
+              "answer": "Two",
+              "distractors": ["Four", "One"]
+            }
+          ]
+        },
+        {
+          "title": "Double bonds",
+          "compare": ["oxygen", "dioxide"],
+          "activity": "Count parallel rods between each pair of neighbours.",
+          "explanation": "Two parallel rods represent a double bond in this model. Each double bond represents two shared electron pairs in a Lewis structure.",
+          "checks": [
+            {
+              "question": "How many double bonds are drawn in carbon dioxide?",
+              "answer": "Two",
+              "distractors": ["Four", "One"]
+            },
+            {
+              "question": "How many shared pairs does the oxygen model show?",
+              "answer": "Two",
+              "distractors": ["One", "Four"]
+            }
+          ]
+        },
+        {
+          "title": "Triple bonds",
+          "compare": ["nitrogen", "oxygen"],
+          "activity": "Turn each molecule side on and compare the rods.",
+          "explanation": "A triple bond has three shared pairs in a simple bonding diagram. Counting rods counts shared pairs, even when the number of atoms stays the same.",
+          "checks": [
+            {
+              "question": "How many bonding electrons are in the nitrogen triple bond?",
+              "answer": "Six",
+              "distractors": ["Three", "Two"]
+            },
+            {
+              "question": "Which model has fewer shared pairs?",
+              "answer": "Oxygen",
+              "distractors": ["Nitrogen", "They match"]
+            }
+          ]
+        },
+        {
+          "title": "Carbon’s four bonds",
+          "compare": ["methane", "dioxide"],
+          "activity": "Count all rods touching carbon, then count neighbouring atoms.",
+          "explanation": "Carbon can make four single bonds or two double bonds. Both patterns give four bonding pairs around carbon, with different numbers of neighbours.",
+          "checks": [
+            {
+              "question": "How many neighbours does carbon have in carbon dioxide?",
+              "answer": "Two",
+              "distractors": ["Four", "One"]
+            },
+            {
+              "question": "Which model has four single bonds?",
+              "answer": "Methane",
+              "distractors": ["Carbon dioxide", "Both"]
+            }
+          ]
+        },
+        {
+          "title": "Links and lone pairs",
+          "compare": ["ammonia", "water"],
+          "activity": "Count bonds at each central atom. Imagine filling four pair positions.",
+          "explanation": "In these simple Lewis structures, nitrogen in ammonia has three bonding pairs and one lone pair. Oxygen in water has two of each. The rods show bonding pairs only.",
+          "checks": [
+            {
+              "question": "How many lone pairs are on oxygen in water?",
+              "answer": "Two",
+              "distractors": ["One", "None"]
+            },
+            {
+              "question": "Which centre has one lone pair?",
+              "answer": "Nitrogen in ammonia",
+              "distractors": ["Oxygen in water", "Both"]
+            }
+          ]
+        },
+        {
+          "title": "Straight or bent?",
+          "compare": ["dioxide", "water"],
+          "activity": "Rotate both models. Open Bond angle and model notes to compare their angles in the bond plane.",
+          "explanation": "Carbon dioxide is linear with an angle of 180°. Water is bent at about 104.5°. Lone pairs on oxygen help explain the bend.",
+          "checks": [
+            {
+              "question": "Which model has a straight line of nuclei?",
+              "answer": "Carbon dioxide",
+              "distractors": ["Water", "Both"]
+            },
+            {
+              "question": "Which angle best describes water?",
+              "answer": "About 104.5°",
+              "distractors": ["180°", "60°"]
+            }
+          ]
+        },
+        {
+          "title": "The tetrahedron",
+          "compare": ["methane", "ammonia"],
+          "activity": "Turn methane until one hydrogen points towards you.",
+          "explanation": "Four equally spaced bond directions in three dimensions form a tetrahedron. In methane each pair of bonds meets at about 109.5°.",
+          "checks": [
+            {
+              "question": "Which shape describes methane?",
+              "answer": "Tetrahedral",
+              "distractors": ["Square planar", "Linear"]
+            },
+            {
+              "question": "How many corners are occupied by hydrogen in methane?",
+              "answer": "Four",
+              "distractors": ["Three", "Five"]
+            }
+          ]
+        },
+        {
+          "title": "A pyramid in miniature",
+          "compare": ["ammonia", "methane"],
+          "activity": "Tilt ammonia and look for the triangle formed by its hydrogen atoms.",
+          "explanation": "Nitrogen sits above the plane of the three hydrogens. A lone pair occupies the fourth electron region. The molecular shape is trigonal pyramidal.",
+          "checks": [
+            {
+              "question": "What forms the base of this pyramid?",
+              "answer": "Three hydrogens",
+              "distractors": ["One nitrogen", "Four hydrogens"]
+            },
+            {
+              "question": "Which model has a lone pair at its centre?",
+              "answer": "Ammonia",
+              "distractors": ["Methane", "Both"]
+            }
+          ]
+        },
+        {
+          "title": "Flat around carbon",
+          "compare": ["ethene", "ethane"],
+          "activity": "View ethene edge on. Compare the positions of the outer atoms.",
+          "explanation": "Each carbon in ethene has three regions of bonding electron density. The double bond counts as one region. The atoms lie in a plane with angles near 120°.",
+          "checks": [
+            {
+              "question": "How many bonding regions surround each ethene carbon?",
+              "answer": "Three",
+              "distractors": ["Four", "Two"]
+            },
+            {
+              "question": "Which molecule is planar in this pair?",
+              "answer": "Ethene",
+              "distractors": ["Ethane", "Both"]
+            }
+          ]
+        },
+        {
+          "title": "Looking down a bond",
+          "compare": ["ethane", "ethyne"],
+          "activity": "Turn the carbon chain towards you. Compare the spread of the hydrogen atoms.",
+          "explanation": "In ethane the bonds around each carbon spread out tetrahedrally. Each carbon in ethyne has just two bonding regions, arranged in a line.",
+          "checks": [
+            {
+              "question": "Which molecule has all its nuclei in a line?",
+              "answer": "Ethyne",
+              "distractors": ["Ethane", "Both"]
+            },
+            {
+              "question": "How many bonding regions surround each ethyne carbon?",
+              "answer": "Two",
+              "distractors": ["Three", "Four"]
+            }
+          ]
+        },
+        {
+          "title": "An unequal share",
+          "compare": ["hydrogen", "chloride"],
+          "activity": "Compare a matching pair with a hydrogen bonded to chlorine.",
+          "explanation": "Chlorine attracts the shared electrons more strongly than hydrogen does. This gives chlorine a partial negative charge and hydrogen a partial positive charge. Matching hydrogen atoms share equally.",
+          "checks": [
+            {
+              "question": "Which end of hydrogen chloride is partially negative?",
+              "answer": "Chlorine",
+              "distractors": ["Hydrogen", "Neither"]
+            },
+            {
+              "question": "Which bond has equal sharing by symmetry?",
+              "answer": "Hydrogen to hydrogen",
+              "distractors": ["Hydrogen to chlorine", "Both"]
+            }
+          ]
+        },
+        {
+          "title": "Cancelling pulls",
+          "compare": ["dioxide", "water"],
+          "activity": "Follow each bond towards oxygen. Compare the directions of the two pulls.",
+          "explanation": "In carbon dioxide, two equal bond dipoles point in opposite directions and cancel. The bent geometry of water leaves a net molecular dipole.",
+          "checks": [
+            {
+              "question": "Which molecule has polar bonds but zero net dipole?",
+              "answer": "Carbon dioxide",
+              "distractors": ["Water", "Both"]
+            },
+            {
+              "question": "What stops cancellation in water?",
+              "answer": "The bent shape",
+              "distractors": ["A lack of bonds", "Identical atoms throughout"]
+            }
+          ]
+        },
+        {
+          "title": "Breaking symmetry",
+          "compare": ["methane", "chloromethane"],
+          "activity": "Find the chlorine atom (Cl) that replaces one hydrogen (H).",
+          "explanation": "The four equivalent bond dipoles in methane cancel by symmetry. Replacing one hydrogen with chlorine changes the balance and gives chloromethane a net dipole.",
+          "checks": [
+            {
+              "question": "Which molecule is polar?",
+              "answer": "Chloromethane",
+              "distractors": ["Methane", "Neither"]
+            },
+            {
+              "question": "Which feature stays the same?",
+              "answer": "Four neighbours at carbon",
+              "distractors": ["Four hydrogen atoms", "Zero net dipole"]
+            }
+          ]
+        },
+        {
+          "title": "Hydrogen bonding",
+          "compare": ["water", "methane"],
+          "activity": "Look for a hydrogen directly attached to oxygen.",
+          "explanation": "Water molecules can attract one another through hydrogen bonding. A hydrogen attached to oxygen can interact with a lone pair on another oxygen. The model shows one molecule, so these attractions are hidden.",
+          "checks": [
+            {
+              "question": "Which substance can form conventional hydrogen bonds between its own molecules?",
+              "answer": "Water",
+              "distractors": ["Methane", "Both"]
+            },
+            {
+              "question": "What do the rods inside water show?",
+              "answer": "Covalent bonds",
+              "distractors": ["Intermolecular attractions", "Lone pairs"]
+            }
+          ]
+        },
+        {
+          "title": "Boiling and bonding",
+          "compare": ["ethanol", "ether"],
+          "activity": "Compare the neighbours of oxygen (O) in each structure.",
+          "explanation": "Ethanol has an oxygen bonded to hydrogen. Dimethyl ether lacks that group. Hydrogen bonding between ethanol molecules helps explain its higher boiling point at the same pressure.",
+          "checks": [
+            {
+              "question": "Which has the higher normal boiling point?",
+              "answer": "Ethanol",
+              "distractors": ["Dimethyl ether", "They match"]
+            },
+            {
+              "question": "What mainly separates when ethanol boils?",
+              "answer": "Whole molecules",
+              "distractors": ["Carbon nuclei", "Individual electrons"]
+            }
+          ]
+        },
+        {
+          "title": "What is a hydrocarbon?",
+          "compare": ["ethane", "ethanol"],
+          "activity": "Read the symbols and find the extra element in ethanol.",
+          "explanation": "Hydrocarbons contain only carbon and hydrogen. Ethanol also contains oxygen, so it belongs to a different family.",
+          "checks": [
+            {
+              "question": "Which is a hydrocarbon?",
+              "answer": "Ethane",
+              "distractors": ["Ethanol", "Both"]
+            },
+            {
+              "question": "Which atom excludes ethanol from the hydrocarbon family?",
+              "answer": "Oxygen",
+              "distractors": ["Carbon", "Hydrogen"]
+            }
+          ]
+        },
+        {
+          "title": "Growing a chain",
+          "compare": ["methane", "ethane"],
+          "activity": "Compare the counts of carbon and hydrogen.",
+          "explanation": "Successive members of the straight-chain alkane series differ by one carbon and two hydrogens. Methane has four hydrogens and ethane has six.",
+          "checks": [
+            {
+              "question": "How many hydrogens would the next member, propane, have?",
+              "answer": "Eight",
+              "distractors": ["Seven", "Ten"]
+            },
+            {
+              "question": "How many carbons would propane contain?",
+              "answer": "Three",
+              "distractors": ["Four", "Two"]
+            }
+          ]
+        },
+        {
+          "title": "Saturation",
+          "compare": ["ethane", "ethene"],
+          "activity": "Compare the central link and count the hydrogen atoms (H).",
+          "explanation": "Ethane is saturated with only single bonds. Ethene has a carbon double bond and two fewer hydrogen atoms. A carbon–carbon double or triple bond makes a hydrocarbon unsaturated.",
+          "checks": [
+            {
+              "question": "Which model is unsaturated?",
+              "answer": "Ethene",
+              "distractors": ["Ethane", "Neither"]
+            },
+            {
+              "question": "How many hydrogens does ethene have?",
+              "answer": "Four",
+              "distractors": ["Six", "Two"]
+            }
+          ]
+        },
+        {
+          "title": "Spot the alcohol",
+          "compare": ["methanol", "ethanol"],
+          "activity": "Locate the oxygen and follow its bonds in both models.",
+          "explanation": "Both alcohols have a hydroxyl group attached to a saturated carbon. The carbon chain changes length while the oxygen to hydrogen link remains.",
+          "checks": [
+            {
+              "question": "Which group do the two alcohols share?",
+              "answer": "A hydroxyl group",
+              "distractors": ["A carbon triple bond", "A chlorine atom"]
+            },
+            {
+              "question": "Which has the shorter carbon chain?",
+              "answer": "Methanol",
+              "distractors": ["Ethanol", "Neither"]
+            }
+          ]
+        },
+        {
+          "title": "Same formula, different links",
+          "compare": ["ethanol", "ether"],
+          "activity": "Count every element, then check what oxygen joins.",
+          "explanation": "Structural isomers have the same molecular formula but different connections. In dimethyl ether the oxygen joins two carbons. In ethanol it joins carbon and hydrogen.",
+          "checks": [
+            {
+              "question": "What do these isomers share?",
+              "answer": "Molecular formula",
+              "distractors": ["Every connection", "Boiling point"]
+            },
+            {
+              "question": "Which has oxygen between two carbons?",
+              "answer": "Dimethyl ether",
+              "distractors": ["Ethanol", "Both"]
+            }
+          ]
+        },
+        {
+          "title": "Counting molecules",
+          "compare": ["water", "oxygen"],
+          "activity": "Count oxygen atoms in one of each, then double the water count.",
+          "explanation": "A coefficient multiplies the whole formula. Two water molecules contain four hydrogen atoms and two oxygen atoms. Changing the small numbers inside a formula can change the substance.",
+          "checks": [
+            {
+              "question": "How many hydrogen atoms are in three water molecules?",
+              "answer": "Six",
+              "distractors": ["Three", "Nine"]
+            },
+            {
+              "question": "How many oxygen molecules contain four oxygen atoms?",
+              "answer": "Two",
+              "distractors": ["Four", "One"]
+            }
+          ]
+        },
+        {
+          "title": "Relative molecular mass",
+          "compare": ["water", "ammonia"],
+          "activity": "Use rounded relative atomic masses of 1 for H, 14 for N and 16 for O.",
+          "explanation": "Add the mass contributions of every atom. Water gives 2 × 1 + 16 = 18. Ammonia gives 14 + 3 × 1 = 17. Relative molecular mass has no unit.",
+          "checks": [
+            {
+              "question": "Which has the larger relative molecular mass?",
+              "answer": "Water",
+              "distractors": ["Ammonia", "They match"]
+            },
+            {
+              "question": "By how much do the two values differ?",
+              "answer": "1",
+              "distractors": ["2", "3"]
+            }
+          ]
+        },
+        {
+          "title": "Mass fractions",
+          "compare": ["methane", "dioxide"],
+          "activity": "Use 12 for carbon, 1 for hydrogen and 16 for oxygen.",
+          "explanation": "Divide the carbon contribution by the whole relative molecular mass. For methane this is 12 divided by 16. For carbon dioxide it is 12 divided by 44.",
+          "checks": [
+            {
+              "question": "What percentage of methane by mass is carbon using these values?",
+              "answer": "75%",
+              "distractors": ["25%", "12%"]
+            },
+            {
+              "question": "Which has the smaller carbon mass fraction?",
+              "answer": "Carbon dioxide",
+              "distractors": ["Methane", "They match"]
+            }
+          ]
+        },
+        {
+          "title": "Simplest ratios",
+          "compare": ["peroxide", "water"],
+          "activity": "Count each kind of atom. Divide both counts by their highest common factor.",
+          "explanation": "The empirical formula gives the simplest whole-number ratio. Hydrogen peroxide has two hydrogens and two oxygens, so its ratio simplifies to one to one.",
+          "checks": [
+            {
+              "question": "What is the empirical formula of hydrogen peroxide?",
+              "answer": "HO",
+              "distractors": ["H₂O", "H₂O₂"]
+            },
+            {
+              "question": "Which molecular formula already shows the simplest ratio?",
+              "answer": "Water",
+              "distractors": ["Hydrogen peroxide", "Neither"]
+            }
+          ]
+        },
+        {
+          "title": "From moles to mass",
+          "compare": ["dioxide", "oxygen"],
+          "activity": "Use molar masses of 12 grams per mole for C atoms and 16 for O atoms.",
+          "explanation": "One mole of carbon dioxide has a mass of about 44 grams. One mole of oxygen molecules has a mass of about 32 grams. Multiply the amount in moles by the molar mass.",
+          "checks": [
+            {
+              "question": "What is the mass of half a mole of carbon dioxide?",
+              "answer": "22 grams",
+              "distractors": ["44 grams", "11 grams"]
+            },
+            {
+              "question": "What is the mass of two moles of oxygen molecules?",
+              "answer": "64 grams",
+              "distractors": ["32 grams", "16 grams"]
+            }
+          ]
+        }
+      ]
+    </script>
+    <script id="profiles" type="application/json">
+      {
+        "water": {
+          "name": "Water",
+          "formula": "H₂O",
+          "shape": "Bent",
+          "note": "The two O–H bonds meet at about 104.5°."
+        },
+        "ozone": {
+          "name": "Ozone",
+          "formula": "O₃",
+          "shape": "Bent",
+          "note": "The two equivalent oxygen links form an angle of about 117°."
+        },
+        "hydrogen": {
+          "name": "Hydrogen",
+          "formula": "H₂",
+          "shape": "Linear",
+          "note": "Two identical atoms share one pair of electrons."
+        },
+        "chloride": {
+          "name": "Hydrogen chloride",
+          "formula": "HCl",
+          "shape": "Linear",
+          "note": "The chlorine atom pulls the shared pair closer to itself."
+        },
+        "oxygen": {
+          "name": "Oxygen",
+          "formula": "O₂",
+          "shape": "Linear",
+          "note": "The two rods show a double bond in this simple model."
+        },
+        "nitrogen": {
+          "name": "Nitrogen",
+          "formula": "N₂",
+          "shape": "Linear",
+          "note": "Three rods represent three shared electron pairs."
+        },
+        "dioxide": {
+          "name": "Carbon dioxide",
+          "formula": "CO₂",
+          "shape": "Linear",
+          "note": "The two double bonds point in opposite directions at 180°."
+        },
+        "peroxide": {
+          "name": "Hydrogen peroxide",
+          "formula": "H₂O₂",
+          "shape": "Twisted",
+          "note": "The two O–H bonds are twisted out of the same plane about the O–O bond."
+        },
+        "ammonia": {
+          "name": "Ammonia",
+          "formula": "NH₃",
+          "shape": "Trigonal pyramidal",
+          "note": "The three hydrogen atoms form a triangle below the nitrogen atom."
+        },
+        "methane": {
+          "name": "Methane",
+          "formula": "CH₄",
+          "shape": "Tetrahedral",
+          "note": "Carbon has four single bonds. Each pair of C–H bonds meets at about 109.5°."
+        },
+        "chloromethane": {
+          "name": "Chloromethane",
+          "formula": "CH₃Cl",
+          "shape": "Tetrahedral",
+          "note": "Chlorine occupies one of the four positions around carbon."
+        },
+        "methanol": {
+          "name": "Methanol",
+          "formula": "CH₄O",
+          "shape": "One carbon",
+          "note": "The O–H group is attached to the single carbon atom."
+        },
+        "ethane": {
+          "name": "Ethane",
+          "formula": "C₂H₆",
+          "shape": "Staggered",
+          "note": "A single bond links two carbons, each bonded to three hydrogen atoms."
+        },
+        "ethene": {
+          "name": "Ethene",
+          "formula": "C₂H₄",
+          "shape": "Planar",
+          "note": "A carbon–carbon double bond and four C–H bonds lie in one plane."
+        },
+        "ethyne": {
+          "name": "Ethyne",
+          "formula": "C₂H₂",
+          "shape": "Linear",
+          "note": "A triple bond joins the two middle atoms in this straight chain."
+        },
+        "ethanol": {
+          "name": "Ethanol",
+          "formula": "C₂H₆O",
+          "shape": "Two carbons",
+          "note": "The oxygen atom connects a carbon to a hydrogen."
+        },
+        "ether": {
+          "name": "Dimethyl ether",
+          "formula": "C₂H₆O",
+          "shape": "C–O–C link",
+          "note": "The oxygen atom connects two carbons. No hydrogen is bonded to it."
+        }
+      }
+    </script>
+    <script>
+      'use strict';
+      const course = JSON.parse(document.getElementById('lessons').textContent);
+      const groups = [
+        'Atoms & formulas',
+        'Covalent bonds',
+        'Molecular shapes',
+        'Polarity & attractions',
+        'Carbon chemistry',
+        'Amounts & mass',
+      ];
+      const $ = (id) => document.getElementById(id);
+      const label = (id, value) => ($(id).textContent = value);
+      const profiles = JSON.parse($('profiles').textContent);
+      const models = {};
+      const { sin, cos, PI, hypot } = Math;
+      // Illustrative lengths. Coordinates preserve the intended angles and connectivity.
+      // Camera angles are radians, with positive y pointing down on the display.
+      function add(key, atoms, edges, view = [0, 0]) {
+        models[key] = { ...profiles[key], atoms, edges, view };
+      }
+      const rad = (degrees) => (degrees * PI) / 180;
+      function bent(key, outer, angle) {
+        const x = sin(rad(angle / 2)),
+          y = cos(rad(angle / 2));
+        add(
+          key,
+          [
+            ['O', 0, 0, 0],
+            [outer, -x, y, 0],
+            [outer, x, y, 0],
+          ],
+          [
+            [0, 1, 1],
+            [0, 2, 1],
+          ],
+        );
+      }
+      bent('water', 'H', 104.5);
+      bent('ozone', 'O', 116.8);
+      for (const [id, a, b, n] of [
+        ['hydrogen', 'H', 'H', 1],
+        ['chloride', 'H', 'Cl', 1],
+        ['oxygen', 'O', 'O', 2],
+        ['nitrogen', 'N', 'N', 3],
+      ]) {
+        add(
+          id,
+          [
+            [a, -0.55, 0, 0],
+            [b, 0.55, 0, 0],
+          ],
+          [[0, 1, n]],
+        );
+      }
+      add(
+        'dioxide',
+        [
+          ['C', 0, 0, 0],
+          ['O', -1, 0, 0],
+          ['O', 1, 0, 0],
+        ],
+        [
+          [0, 1, 2],
+          [0, 2, 2],
+        ],
+      );
+      // Split the peroxide torsion evenly to keep both O–H links visible.
+      {
+        const x = 0.9 * sin(rad(4.8)),
+          r = 0.9 * cos(rad(4.8)),
+          y = r * sin(rad(111.5 / 2)),
+          z = r * cos(rad(111.5 / 2));
+        add(
+          'peroxide',
+          [
+            ['O', -0.6, 0, 0],
+            ['O', 0.6, 0, 0],
+            ['H', -0.6 - x, -y, z],
+            ['H', 0.6 + x, y, z],
+          ],
+          [
+            [0, 1, 1],
+            [0, 2, 1],
+            [1, 3, 1],
+          ],
+          [0.14, -0.04],
+        );
+      }
+      const tripod = [
+        [0, 1, 1],
+        [0, 2, 1],
+        [0, 3, 1],
+      ];
+      {
+        const d = Math.sqrt((1 + 2 * cos(rad(106.7))) / 3),
+          r = Math.sqrt(1 - d * d);
+        add(
+          'ammonia',
+          [
+            ['N', 0, 0, 0],
+            ...[0, 1, 2].map((i) => ['H', r * sin((i * 2 * PI) / 3), d, r * cos((i * 2 * PI) / 3)]),
+          ],
+          tripod,
+          [0.09, -0.48],
+        );
+      }
+      for (const [id, a] of [
+        ['methane', 'H'],
+        ['chloromethane', 'Cl'],
+      ]) {
+        const k = 1 / Math.sqrt(3),
+          t = a === 'Cl' ? 1.28 * k : k;
+        add(
+          id,
+          [
+            ['C', 0, 0, 0],
+            ['H', -k, -k, k],
+            ['H', -k, k, -k],
+            ['H', k, k, k],
+            [a, t, -t, -t],
+          ],
+          [...tripod, [0, 4, 1]],
+          [0.18, -0.08],
+        );
+      }
+      // Three directions of an ideal tetrahedron opposite its fourth bond.
+      function fan(x, d, offset = 0) {
+        const r = Math.sqrt(8) / 3;
+        return [0, 1, 2].map((i) => [
+          'H',
+          x + d / 3,
+          r * cos(offset + (i * 2 * PI) / 3),
+          r * sin(offset + (i * 2 * PI) / 3),
+        ]);
+      }
+      add(
+        'methanol',
+        [['C', 0, 0, 0], ...fan(0, -1), ['O', 1.15, 0, 0], ['H', 1.45, -0.85, 0]],
+        [...tripod, [0, 4, 1], [4, 5, 1]],
+        [0.63, 0.36],
+      );
+      const chain = [
+        ['C', -0.64, 0, 0],
+        ['C', 0.64, 0, 0],
+      ];
+      add(
+        'ethane',
+        [...chain, ...fan(-0.64, -1), ...fan(0.64, 1, PI)],
+        [
+          [0, 1, 1],
+          [0, 2, 1],
+          [0, 3, 1],
+          [0, 4, 1],
+          [1, 5, 1],
+          [1, 6, 1],
+          [1, 7, 1],
+        ],
+        [0.78, 0.39],
+      );
+      add(
+        'ethene',
+        [
+          ['C', -0.56, 0, 0],
+          ['C', 0.56, 0, 0],
+          ['H', -1.06, 0.866, 0],
+          ['H', -1.06, -0.866, 0],
+          ['H', 1.06, 0.866, 0],
+          ['H', 1.06, -0.866, 0],
+        ],
+        [
+          [0, 1, 2],
+          [0, 2, 1],
+          [0, 3, 1],
+          [1, 4, 1],
+          [1, 5, 1],
+        ],
+      );
+      add(
+        'ethyne',
+        [
+          ['C', -0.51, 0, 0],
+          ['C', 0.51, 0, 0],
+          ['H', -1.46, 0, 0],
+          ['H', 1.46, 0, 0],
+        ],
+        [
+          [0, 1, 3],
+          [0, 2, 1],
+          [1, 3, 1],
+        ],
+      );
+      add(
+        'ethanol',
+        [
+          ...chain,
+          ...fan(-0.64, -1),
+          ['O', 1.02, -1.075, 0],
+          ...fan(0.64, 1, PI).slice(1),
+          ['H', 1.92, -1.075, 0],
+        ],
+        [...models.ethane.edges, [5, 8, 1]],
+        [0.61, 0.45],
+      );
+      {
+        const atoms = [['O', 0, 0, 0]],
+          edges = [],
+          u = sin(rad(55.6)),
+          v = cos(rad(55.6));
+        for (const d of [-1, 1]) {
+          const i = atoms.length;
+          atoms.push(['C', d * 1.16 * u, 1.16 * v, 0]);
+          edges.push([0, i, 1]);
+          for (const [, x, y, z] of fan(0, 1, PI)) {
+            edges.push([i, atoms.length, 1]);
+            atoms.push(['H', d * ((1.16 + x) * u - v * y), (1.16 + x) * v + u * y, z]);
+          }
+        }
+        add('ether', atoms, edges, [0.57, 0]);
+      }
+      // Orthographic rasteriser. One depth test for each visible sphere and rod sample.
+      // Lighting tables are generated locally, shared by atoms and rebuilt only on demand.
+      const canvas = document.querySelector('canvas'),
+        ctx = canvas.getContext('2d');
+      const element = {
+        H: ['Hydrogen', [238, 243, 250], 0.245, 0.56, '#eff7ff'],
+        O: ['Oxygen', [232, 35, 47], 0.342, 0.705, '#ff4e53'],
+        C: ['Carbon', [60, 78, 100], 0.34, 0.77, '#879cb3'],
+        Cl: ['Chlorine', [28, 184, 101], 0.364, 0.82, '#45d887'],
+        N: ['Nitrogen', [43, 95, 235], 0.329, 0.724, '#548bff'],
+      };
+      let model,
+        yaw,
+        pitch,
+        packed = false,
+        letters = true,
+        selection = -1;
+      const surface = document.createElement('canvas'),
+        paint = surface.getContext('2d');
+      let pixels,
+        depth,
+        owners,
+        buffer,
+        points = [],
+        ratio = 1;
+      let logicalWidth = 0,
+        logicalHeight = 0;
+      const atlas = {},
+        size = 256;
+      const clamp = (n) => Math.min(1, Math.max(n, 0));
+      function material(sym) {
+        if (atlas[sym]) return atlas[sym];
+        const keys = Object.keys(element);
+        for (const a of keys) atlas[a] = new Uint8ClampedArray(size * size * 3);
+        const mats = keys.map((key) => atlas[key]),
+          colours = keys.map((key) => element[key][1]);
+        for (let j = 0; j < size; j++)
+          for (let i = 0; i < size; i++) {
+            const x = (i + 0.5) / 128 - 1,
+              y = (j + 0.5) / 128 - 1,
+              z = Math.sqrt(Math.max(0, 1 - x * x - y * y));
+            const sky = clamp(0.48 - 0.53 * y),
+              key = clamp(-0.44 * x - 0.72 * y + 0.53 * z);
+            const edge = (1 - z) * (1 - z) * (1 - z),
+              side = clamp(0.84 * x + 0.36 * y - 0.09 * z);
+            const lit = 0.34 + 0.46 * key + 0.29 * sky + 0.16 * side;
+            // Reflected soft boxes, overhead key and a cool sidelight.
+            const ax = x + 0.34,
+              ay = y + 0.47,
+              bx = x - 0.76,
+              by = y + 0.16;
+            const sx = (ax + 0.2 * ay) / 0.205,
+              sy = (ay - 0.23 * ax) / 0.097,
+              strip = by / 0.24;
+            const spec =
+              86 * Math.exp(-9 * (ax * ax + ay * ay)) +
+              151 * Math.exp(-1 * ((ax + 0.2 * ay) / 0.205) ** 4 - ((ay - 0.23 * ax) / 0.097) ** 4) +
+              138 * Math.exp(-1 * ((bx + 0.22 * by) / 0.065) ** 2 - strip * strip * strip * strip) +
+              64 * Math.exp(-((x + 0.77) ** 2 * 90 + (y - 0.29) ** 2 * 16));
+            const bounce = clamp(y * 0.97 - z * 0.18) ** 2;
+            const rim = edge * 0.67 + side * side * side * side * side * 0.42 + bounce * 0.57;
+            const at = 3 * (j * size + i);
+            for (let a = 0; a < mats.length; a++) {
+              const map = mats[a],
+                rgb = colours[a],
+                bright = a === 0,
+                dark = a === 2;
+              const light = bright ? lit * 0.8 : lit;
+              const gleam = rim * (bright ? 0.61 : 1),
+                haze = sky * (dark ? 21 : 7) + (bright ? 6 : 9);
+              const glint = spec * (dark ? 0.86 : bright ? 0.53 : 0.96);
+              map[at] = rgb[0] * light + gleam * 67 + haze + glint * 0.94;
+              map[at + 1] = rgb[1] * light + gleam * 162 + haze + glint;
+              map[at + 2] = rgb[2] * light + gleam * 208 + haze + glint + (bright ? 6 : 0);
+            }
+          }
+        return atlas[sym];
+      }
+      function allocate(w, h) {
+        if (buffer && surface.width === w && surface.height === h) return;
+        surface.width = w;
+        surface.height = h;
+        buffer = paint.createImageData(w, h);
+        pixels = buffer.data;
+        depth = new Float32Array(w * h);
+        owners = new Int8Array(w * h);
+      }
+      function atom(p, id, w, h) {
+        const { x, y, z, r, sym } = p,
+          mat = material(sym);
+        const left = Math.max(0, Math.floor(x - r)),
+          right = Math.min(w, Math.ceil(x + r));
+        const top = Math.max(0, Math.floor(y - r)),
+          bottom = Math.min(h, Math.ceil(y + r));
+        // Contact occlusion is strongest where a nearer neighbour approaches this atom.
+        const neighbours = [];
+        for (const q of points)
+          if (q !== p) {
+            const dx = q.x - x,
+              dy = q.y - y,
+              dz = q.z - z,
+              l = hypot(dx, dy, dz);
+            if (dz > -r && l < (r + q.r) * (packed ? 1.36 : 2.15))
+              neighbours.push([
+                dx / l,
+                dy / l,
+                dz / l,
+                Math.min(0.52, (q.r / l) * (packed ? 0.83 : 0.91)),
+              ]);
+          }
+        for (let j = top; j < bottom; j++) {
+          const ny = (j + 0.5 - y) / r,
+            t = 1 - ny * ny;
+          const row = Math.min(255, Math.max(0, (ny * 128 + 128) | 0)) * 256;
+          for (let i = left; i < right; i++) {
+            const nx = (i + 0.5 - x) / r,
+              zz = t - nx * nx;
+            if (zz <= 0) continue;
+            const nz = Math.sqrt(zz),
+              d = z + nz * r,
+              k = w * j + i;
+            if (d <= depth[k]) continue;
+            depth[k] = d;
+            owners[k] = id;
+            const m = 3 * (row + ((nx * 128 + 128) | 0));
+            let ao = 1;
+            for (let a = 0; a < neighbours.length; a++) {
+              const v = neighbours[a],
+                c = (v[0] * nx + v[1] * ny + v[2] * nz - 0.58) * 2.38;
+              if (c > 0) ao *= 1 - v[3] * c * c;
+            }
+            const base = 4 * k;
+            pixels[base] = mat[m] * ao;
+            pixels[base + 1] = mat[m + 1] * ao;
+            pixels[base + 2] = mat[m + 2] * ao;
+            pixels[base + 3] = 255;
+          }
+        }
+      }
+      function rod(a, b, w, h, offset, r, dashed) {
+        const u = b.x - a.x,
+          v = b.y - a.y,
+          l = hypot(u, v);
+        if (l < 0.5) return;
+        const nx = -v / l,
+          ny = u / l,
+          x = a.x + nx * offset,
+          y = a.y + ny * offset;
+        const left = Math.max(0, Math.floor(Math.min(x, x + u) - r)),
+          top = Math.max(0, Math.floor(Math.min(y, y + v) - r));
+        const right = Math.min(w, Math.ceil(Math.max(x, x + u) + r)),
+          bottom = Math.min(h, Math.ceil(Math.max(y, y + v) + r));
+        const diff = b.z - a.z,
+          tilt = hypot(l, diff) / l;
+        for (let j = top; j < bottom; j++)
+          for (let i = left; i < right; i++) {
+            const px = i + 0.5 - x,
+              py = j + 0.5 - y,
+              s = (px * nx + py * ny) / r;
+            if (s * s >= 1) continue;
+            const t = (px * u + py * v) / (l * l);
+            if (t < 0 || t > 1 || (dashed && (t * 12 + 0.3) % 1 > 0.57)) continue;
+            const f = Math.sqrt(1 - s * s),
+              z = a.z + t * diff + r * f * tilt;
+            const q = t + (diff * r * f) / (l * l * tilt);
+            if (q < 0 || q > 1) continue;
+            const k = j * w + i;
+            if (z < depth[k]) continue;
+            depth[k] = z;
+            owners[k] = -1;
+            const hot = s * (ny + 0.5 * nx);
+            const dist = Math.min(q * tilt * l - a.r, (1 - q) * tilt * l - b.r);
+            const shade = 0.5 + 0.5 * clamp(dist / (r * 1.35));
+            const metal =
+              (63 + 91 * f - 55 * hot + 109 * Math.exp(-48 * (hot + 0.32) ** 2) + 52 * s * s) * shade;
+            const at = 4 * k;
+            pixels[at] = metal * 0.91;
+            pixels[at + 1] = metal * 1.04;
+            pixels[at + 2] = metal * 1.12;
+            pixels[at + 3] = 255;
+          }
+      }
+      function draw(moving = false) {
+        if (!ctx || !model || !paint) return;
+        const width = canvas.clientWidth,
+          height = canvas.clientHeight;
+        if (!width || !height) return;
+        logicalWidth = width;
+        logicalHeight = height;
+        const d = Math.min(devicePixelRatio || 1, 2.25, Math.sqrt(1000000 / (width * height)));
+        const cw = Math.round(width * d),
+          ch = Math.round(height * d);
+        if (canvas.width !== cw || canvas.height !== ch) {
+          canvas.width = cw;
+          canvas.height = ch;
+        }
+        ratio = Math.min(
+          moving ? 1.15 : Math.max(2, d),
+          Math.sqrt((moving ? 235000 : 1080000) / (width * height)),
+        );
+        const w = Math.round(width * ratio),
+          h = Math.round(height * ratio);
+        allocate(w, h);
+        pixels.fill(0);
+        depth.fill(-Infinity);
+        owners.fill(-1);
+        const { atoms, edges } = model;
+        const mid = [1, 2, 3].map((j) => atoms.reduce((v, a) => v + a[j], 0) / atoms.length);
+        points = atoms.map(([sym, x, y, z]) => {
+          x -= mid[0];
+          y -= mid[1];
+          z -= mid[2];
+          const t = z * cos(yaw) - x * sin(yaw);
+          return {
+            sym,
+            x: x * cos(yaw) + z * sin(yaw),
+            y: y * cos(pitch) - t * sin(pitch),
+            z: y * sin(pitch) + t * cos(pitch),
+            r: element[sym][packed ? 3 : 2],
+          };
+        });
+        const lowX = Math.min(...points.map((p) => p.x - p.r)),
+          highX = Math.max(...points.map((p) => p.x + p.r));
+        const lowY = Math.min(...points.map((p) => p.y - p.r)),
+          highY = Math.max(...points.map((p) => p.y + p.r));
+        const radius = Math.max(...points.map((p) => hypot(p.x, p.y, p.z) + p.r));
+        const scale = Math.min(
+          (0.86 * w) / (highX - lowX),
+          (0.86 * h) / (highY - lowY),
+          (0.677 * h) / radius,
+        );
+        for (const p of points) {
+          p.x = (p.x - (lowX + highX) / 2) * scale + w / 2;
+          p.y = (p.y - (lowY + highY) / 2) * scale + h / 2;
+          p.z *= scale;
+          p.r *= scale;
+        }
+        if (!packed)
+          for (const [i, j, n] of edges) {
+            const a = points[i],
+              b = points[j];
+            if (model === models.ozone)
+              rod(a, b, w, h, (a.x > b.x ? 1 : -1) * 0.149 * scale, 0.031 * scale, true);
+            for (let k = 0; k < n; k++)
+              rod(
+                a,
+                b,
+                w,
+                h,
+                (k - (n - 1) / 2) * 0.137 * scale,
+                (n === 1 ? 0.079 : 0.048) * scale,
+                false,
+              );
+          }
+        for (let i = 0; i < points.length; i++) atom(points[i], i, w, h);
+        paint.putImageData(buffer, 0, 0);
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, cw, ch);
+        ctx.drawImage(surface, 0, 0, cw, ch);
+        ctx.save();
+        ctx.scale(cw / w, ch / h);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        points.forEach(({ sym, x, y, r }, i) => {
+          const font = Math.min(29 * ratio, Math.max(12 * ratio, r * 0.59));
+          const owned = (dx, dy) => owners[Math.floor(y + dy) * w + Math.floor(x + dx)] === i;
+          if (!owned(0, 0)) return;
+          if (i === selection) {
+            ctx.beginPath();
+            ctx.arc(x, y, r + 4 * ratio, 0, 2 * PI);
+            ctx.strokeStyle = '#a6ff64';
+            ctx.lineWidth = 2 * ratio;
+            ctx.stroke();
+          }
+          if (
+            !letters ||
+            ![
+              [-0.39, 0],
+              [0.39, 0],
+              [0, 0.41],
+              [0, -0.41],
+            ].every(([a, b]) => owned(a * font, b * font))
+          )
+            return;
+          ctx.font = 'bold ' + font + 'px system-ui';
+          ctx.fillStyle = sym === 'H' ? '#112b44' : '#fff';
+          ctx.shadowBlur = sym === 'H' ? 0 : 3 * d;
+          ctx.shadowColor = '#091622';
+          if (sym !== 'H') {
+            ctx.lineWidth = 1.4 * ratio;
+            ctx.strokeStyle = '#00152b77';
+            ctx.strokeText(sym, x, y + ratio);
+          }
+          ctx.fillText(sym, x, y + ratio);
+          ctx.shadowBlur = 0;
+        });
+        ctx.restore();
+      }
+      // Measure an angle in model space. Draw the selected triplet face-on, independent of view.
+      function angleDetail(id) {
+        const triples = {
+          water: [1, 0, 2],
+          ozone: [1, 0, 2],
+          ammonia: [1, 0, 2],
+          methane: [1, 0, 2],
+          dioxide: [1, 0, 2],
+          ethane: [2, 0, 3],
+          ethene: [2, 0, 3],
+          ethyne: [2, 0, 1],
+          ether: [1, 0, 5],
+        };
+        const keys = triples[id];
+        $('angleCard').hidden = !keys;
+        if (!keys) return;
+        const [a, c, b] = keys.map((i) => model.atoms[i]);
+        const direction = (q) => [1, 2, 3].map((i) => q[i] - c[i]);
+        const u = direction(a),
+          v = direction(b);
+        const val = u.reduce((s, x, i) => s + x * v[i], 0) / (hypot(...u) * hypot(...v));
+        const half = Math.acos(Math.max(-1, Math.min(val, 1))) / 2;
+        const off = 93 * sin(half),
+          dy = 93 * cos(half),
+          cx = 120,
+          cy = 38 - dy * 0.22;
+        const svg = (tag, values) => {
+          const item = document.createElementNS('http://www.w3.org/2000/svg', tag);
+          for (const [key, value] of Object.entries(values)) item.setAttribute(key, value);
+          return item;
+        };
+        const plot = svg('svg', { viewBox: '0 0 240 119' });
+        const node = (atom, x, y) => {
+          const symbol = atom[0];
+          const text = svg('text', {
+            x,
+            y: y + 6,
+            'text-anchor': 'middle',
+            'font-size': 18,
+            'font-weight': 700,
+            fill: '#081624',
+          });
+          text.textContent = symbol;
+          plot.append(svg('circle', { cx: x, cy: y, r: 18, fill: element[symbol][4] }), text);
+        };
+        const ax = cx - 48 * sin(half),
+          bx = cx + 48 * sin(half),
+          ay = cy + 48 * cos(half);
+        const paths = [
+          [
+            'M' + (cx - off) + ' ' + (cy + dy) + ' L120 ' + cy + ' L' + (cx + off) + ' ' + (cy + dy),
+            '#d1c8de',
+          ],
+          ['M' + ax + ' ' + ay + ' A48 48 0 0 0 ' + bx + ' ' + ay, '#c08dff'],
+        ];
+        for (const [d, stroke] of paths)
+          plot.append(svg('path', { d, stroke, 'stroke-width': 4, fill: 'none' }));
+        node(a, cx - off, cy + dy);
+        node(c, cx, cy);
+        node(b, cx + off, cy + dy);
+        $('anglePlot').textContent = '';
+        $('anglePlot').append(plot);
+        label('degrees', Math.round((half * 3600) / PI) / 10 + '°');
+        label('angleName', [a[0], c[0], b[0]].join('–'));
+      }
+      let frame = 0,
+        active = null;
+      function schedule() {
+        if (!frame)
+          frame = requestAnimationFrame(() => {
+            frame = 0;
+            draw(!!active);
+          });
+      }
+      function selectAtom(i) {
+        selection = i;
+        const item = model.atoms[i];
+        label(
+          'inspect',
+          item
+            ? element[item[0]][0] +
+                ' · Atom ' +
+                (i + 1) +
+                ' of ' +
+                model.atoms.length +
+                ' · ' +
+                model.name
+            : packed
+              ? 'Overlapping atoms · Bonds hidden'
+              : 'Drag to rotate or tap an atom to identify it',
+        );
+      }
+      function resetView() {
+        [yaw, pitch] = model.view;
+        selectAtom(-1);
+        draw();
+      }
+      function adjust(dx, dy) {
+        // A horizontal linear molecule would otherwise spin around its own axis.
+        if (dy && model.shape === 'Linear' && Math.abs(sin(yaw)) < 0.001) yaw += PI / 8;
+        yaw += dx;
+        pitch += dy;
+        draw();
+      }
+      $('turn').onclick = () => adjust(PI / 8, 0);
+      $('tilt').onclick = () => adjust(0, PI / 8);
+      $('reset').onclick = resetView;
+      $('labels').onclick = () => {
+        letters = !letters;
+        $('labels').setAttribute('aria-pressed', String(letters));
+        draw();
+      };
+      $('viewStyle').onclick = () => {
+        packed = !packed;
+        $('viewStyle').setAttribute('aria-pressed', String(packed));
+        selectAtom(-1);
+        draw();
+      };
+      canvas.onpointerdown = (e) => {
+        if (active || e.button !== 0) return;
+        canvas.setPointerCapture(e.pointerId);
+        active = { id: e.pointerId, x: e.clientX, y: e.clientY, yaw, pitch, drag: false };
+      };
+      canvas.onpointermove = (e) => {
+        if (!active || active.id !== e.pointerId) return;
+        const dx = e.clientX - active.x,
+          dy = e.clientY - active.y;
+        if (!active.drag && hypot(dx, dy) < 4) return;
+        active.drag = true;
+        yaw = active.yaw + dx / 93;
+        pitch = active.pitch - dy / 93;
+        schedule();
+      };
+      function release(e) {
+        if (!active || active.id !== e.pointerId) return;
+        if (!active.drag && e.type === 'pointerup' && owners) {
+          const rect = canvas.getBoundingClientRect();
+          const x = Math.floor(((e.clientX - rect.left) * surface.width) / rect.width);
+          const y = Math.floor(((e.clientY - rect.top) * surface.height) / rect.height);
+          const hit =
+            x < 0 || y < 0 || x >= surface.width || y >= surface.height
+              ? undefined
+              : owners[y * surface.width + x];
+          selectAtom(hit === undefined ? -1 : hit);
+        }
+        active = null;
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
+        draw();
+      }
+      canvas.onpointerup = canvas.onlostpointercapture = canvas.onpointercancel = release;
+      canvas.onkeydown = (e) => {
+        const shift = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[
+          e.key
+        ];
+        if (shift) {
+          e.preventDefault();
+          adjust((shift[0] * PI) / 8, (shift[1] * PI) / 8);
+        }
+        if (e.key === 'Home') {
+          e.preventDefault();
+          resetView();
+        }
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectAtom((selection + 1) % points.length);
+          draw();
+        }
+      };
+      function expand(on) {
+        document.body.classList.toggle('expanded', on);
+        const message = on ? 'Close viewer' : 'Expand viewer';
+        $('expand').setAttribute('aria-label', message);
+        $('expand').title = message;
+        $('expand')
+          .querySelector('path')
+          .setAttribute('d', on ? 'M5 5l14 14M5 19L19 5' : 'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6');
+        for (const el of document.querySelectorAll('.top,article,.bottom,.heading,footer'))
+          el.inert = on;
+        if (on) {
+          $('lab').setAttribute('role', 'dialog');
+          $('lab').setAttribute('aria-modal', 'true');
+          canvas.focus();
+        } else {
+          $('lab').removeAttribute('role');
+          $('lab').removeAttribute('aria-modal');
+          $('expand').focus();
+        }
+        draw();
+      }
+      $('expand').onclick = () => expand(!document.body.classList.contains('expanded'));
+      document.addEventListener('keydown', (e) => {
+        if (document.body.classList.contains('expanded')) {
+          if (e.key === 'Escape') expand(false);
+          if (e.key === 'Tab') {
+            if (e.shiftKey && document.activeElement === $('viewStyle')) {
+              e.preventDefault();
+              $('expand').focus();
+            } else if (!e.shiftKey && document.activeElement === $('expand')) {
+              e.preventDefault();
+              $('viewStyle').focus();
+            }
+          }
+        }
+      });
+      window.addEventListener('resize', schedule);
+      if (window.ResizeObserver)
+        new ResizeObserver(() => {
+          if (canvas.clientWidth !== logicalWidth || canvas.clientHeight !== logicalHeight) schedule();
+        }).observe(canvas);
+      const key = 'uk.4p3x.chemquest.community.v1';
+      let index = 0,
+        done = new Set(),
+        step = 0,
+        locked = false;
+      const valid = (n) => Number.isInteger(n) && n >= 0 && n < course.length;
+      const pending = new Set();
+      let resetPending = false;
+      function readProgress() {
+        const raw = localStorage.getItem(key);
+        if (raw === null) return { index: 0, done: [] };
+        if (raw.length > 4096) throw Error('Invalid progress length');
+        const s = JSON.parse(raw);
+        if (
+          !s ||
+          !valid(s.index) ||
+          !Array.isArray(s.done) ||
+          s.done.length > course.length ||
+          !s.done.every(valid)
+        )
+          throw Error('Invalid progress');
+        return s;
+      }
+      try {
+        const saved = readProgress();
+        index = saved.index;
+        done = new Set(saved.done);
+      } catch (error) {
+        label('notice', 'Progress unavailable or damaged. Starting a fresh session.');
+      }
+      function syncMarks() {
+        if (resetPending) return;
+        try {
+          done = new Set([...readProgress().done, ...pending]);
+        } catch (error) {}
+      }
+      function save(completed = false, clear = false) {
+        if (clear) {
+          done.clear();
+          pending.clear();
+          resetPending = true;
+        } else syncMarks();
+        if (completed) {
+          done.add(index);
+          pending.add(index);
+        }
+        try {
+          localStorage.setItem(key, JSON.stringify({ index, done: [...done] }));
+          resetPending = false;
+          pending.clear();
+          label('notice', '');
+        } catch (error) {
+          label(
+            'notice',
+            resetPending
+              ? 'Storage blocked. Clearing progress applies only to this session.'
+              : 'Storage blocked or full. Progress only lasts for this session.',
+          );
+        }
+      }
+      window.addEventListener('storage', (event) => {
+        if (event.key !== key && event.key !== null) return;
+        syncMarks();
+        score();
+      });
+      function button(text, action) {
+        const b = document.createElement('button');
+        b.textContent = text;
+        b.onclick = action;
+        return b;
+      }
+      function score() {
+        label('score', done.size + ' / 30');
+        document.querySelector('progress').value = done.size;
+      }
+      function showModel(id) {
+        model = models[id];
+        active = null;
+        packed = false;
+        $('viewStyle').setAttribute('aria-pressed', 'false');
+        angleDetail(id);
+        label('notesTitle', $('angleCard').hidden ? 'Model notes' : 'Bond angle and model notes');
+        label('shape', model.shape);
+        label('insight', model.note);
+        $('legend').textContent = '';
+        const tally = {};
+        for (const [a] of model.atoms) tally[a] = (tally[a] || 0) + 1;
+        for (const a of Object.keys(tally)) {
+          const item = document.createElement('span'),
+            dot = document.createElement('i');
+          dot.style.backgroundColor = element[a][4];
+          item.append(dot, document.createTextNode(tally[a] + ' ' + element[a][0].toLowerCase()));
+          $('legend').append(item);
+        }
+        label('formula', model.formula);
+        if (!ctx || !paint) {
+          canvas.hidden = true;
+          document.querySelector('.stage').hidden = true;
+          $('inspect').hidden = true;
+          $('viewStyle').hidden = true;
+          document.querySelector('.toolset').hidden = true;
+          $('description').parentElement.open = true;
+        }
+        const describe = (i) => element[model.atoms[i][0]][0].toLowerCase() + ' ' + (i + 1);
+        const description =
+          model.name +
+          '. ' +
+          model.edges
+            .map(
+              ([i, j, n]) =>
+                (id === 'ozone'
+                  ? 'Delocalised link'
+                  : ['', 'Single bond', 'Double bond', 'Triple bond'][n]) +
+                ' between ' +
+                describe(i) +
+                ' and ' +
+                describe(j),
+            )
+            .join('. ') +
+          '.';
+        label(
+          'description',
+          'Numbers identify individual atoms. ' +
+            description +
+            (id === 'ozone'
+              ? ' Ozone has two equivalent links. Each dashed line marks partial extra bonding. Bond order is about 1.5 in the resonance model.'
+              : ''),
+        );
+        canvas.setAttribute(
+          'aria-label',
+          model.name + ' model. Arrow keys rotate. Enter cycles atoms. Home resets.',
+        );
+        for (const b of $('switch').children)
+          b.setAttribute('aria-pressed', String(b.textContent === model.name));
+        resetView();
+      }
+      function ask() {
+        locked = false;
+        const lesson = course[index];
+        const check = lesson.checks[step];
+        const choices = [check.answer, ...check.distractors];
+        $('phase').classList.toggle('second', step === 1);
+        $('feedback').classList.remove('ok');
+        label('phase', 'Check ' + (step + 1) + ' of 2');
+        label('question', check.question);
+        $('answers').textContent = '';
+        $('advance').hidden = true;
+        label('feedback', '');
+        const order = [0, 1, 2];
+        for (let i = 2; i > 0; i--) {
+          let j = Math.floor(Math.random() * (i + 1));
+          [order[i], order[j]] = [order[j], order[i]];
+        }
+        for (const k of order) {
+          const b = button(choices[k], () => {
+            if (locked || b.disabled) return;
+            if (k) {
+              b.classList.add('miss');
+              label('feedback', b.textContent + ' — try again. ' + lesson.explanation);
+              b.disabled = true;
+              $('answers').querySelector('button:enabled').focus();
+              return;
+            }
+            locked = true;
+            stopVoice();
+            $('feedback').classList.add('ok');
+            b.setAttribute('aria-pressed', 'true');
+            for (const option of $('answers').children) option.disabled = true;
+            label(
+              'feedback',
+              'Correct. ' + (step ? 'Lesson complete.' : 'Ready for the second check?'),
+            );
+            if (step) {
+              save(true);
+              score();
+            }
+            $('advance').hidden = false;
+            label(
+              'advance',
+              step
+                ? index === course.length - 1
+                  ? 'Review lessons'
+                  : 'Next lesson →'
+                : 'Second check →',
+            );
+            $('advance').focus();
+          });
+          $('answers').append(b);
+        }
+      }
+      function render() {
+        const { title, compare, activity, explanation } = course[index];
+        label('unit', String(index + 1).padStart(2, '0') + ' / ' + groups[Math.floor(index / 5)]);
+        label('title', title);
+        label('task', activity);
+        label('idea', explanation);
+        $('switch').textContent = '';
+        for (const id of compare) $('switch').append(button(models[id].name, () => showModel(id)));
+        showModel(compare[0]);
+        $('prev').disabled = !index;
+        label('next', index === course.length - 1 ? 'Review lessons' : 'Next lesson →');
+        step = 0;
+        ask();
+        score();
+      }
+      function go(i, clear = false) {
+        if (!valid(i)) return;
+        stopVoice();
+        index = i;
+        save(false, clear);
+        render();
+        $('title').focus();
+        window.scrollTo(0, 0);
+      }
+      $('prev').onclick = () => go(index - 1);
+      $('next').onclick = () => (index === course.length - 1 ? openMenu() : go(index + 1));
+      $('advance').onclick = () => {
+        if (step) $('next').click();
+        else {
+          stopVoice();
+          step = 1;
+          ask();
+          $('question').focus();
+        }
+      };
+      function closeMenu() {
+        if ($('catalog').close) $('catalog').close();
+        else $('catalog').removeAttribute('open');
+      }
+      function openMenu() {
+        stopVoice();
+        $('list').textContent = '';
+        course.forEach(({ title }, i) => {
+          if (i % 5 === 0) {
+            const h = document.createElement('h2');
+            h.textContent = groups[i / 5];
+            $('list').append(h);
+          }
+          const b = button((done.has(i) ? '✓ ' : '') + (i + 1) + '. ' + title, () => {
+            closeMenu();
+            if (index !== i) go(i);
+          });
+          if (index === i) b.setAttribute('aria-current', 'step');
+          $('list').append(b);
+        });
+        if ($('catalog').showModal) $('catalog').showModal();
+        else {
+          $('catalog').setAttribute('open', '');
+          $('catalog').scrollIntoView();
+        }
+        $('catalog').scrollTop = 0;
+      }
+      $('menu').onclick = openMenu;
+      $('closeMenu').onclick = closeMenu;
+      $('clear').onclick = () => {
+        if (confirm('Clear progress for these 30 lessons on this device?')) {
+          go(0, true);
+        }
+      };
+      let speaking = false,
+        token = 0,
+        voiceTimer;
+      function ended(error = false) {
+        clearTimeout(voiceTimer);
+        speaking = false;
+        label('voiceLabel', 'Listen');
+        label(
+          'speechStatus',
+          error ? 'No local English speech available. Check installed offline voices.' : '',
+        );
+      }
+      function stopVoice() {
+        token++;
+        try {
+          if (speaking) {
+            if (window.LocalReader) LocalReader.stop();
+            else if (window.speechSynthesis) speechSynthesis.cancel();
+          }
+        } catch (error) {
+          /* A disconnected engine cannot block navigation. */
+        } finally {
+          ended();
+        }
+      }
+      $('listen').onclick = () => {
+        if (speaking) {
+          stopVoice();
+          return;
+        }
+        const id = ++token;
+        label('speechStatus', '');
+        const phrase = [
+          'Lesson ' + (index + 1),
+          course[index].title,
+          course[index].activity,
+          course[index].explanation,
+          $('question').textContent,
+          ...Array.from($('answers').children, (b) => b.textContent),
+        ]
+          .join('. ')
+          .replace(/\.\./g, '.')
+          .replace(/4P3X/g, 'Apex')
+          .replace(/°/g, ' degrees')
+          .replace(/×/g, ' times ')
+          .replace(/H₂O₂/g, 'H two O two')
+          .replace(/H₂O/g, 'H two O')
+          .replace(/\bHO\b/g, 'H O')
+          .replace(/\bCl\b/g, 'C L');
+        speaking = true;
+        label('voiceLabel', 'Stop');
+        voiceTimer = setTimeout(() => {
+          if (token === id && speaking) {
+            stopVoice();
+            ended(true);
+          }
+        }, 190000);
+        try {
+          if (window.LocalReader) {
+            LocalReader.read(phrase, id);
+            return;
+          }
+          const voice = speechSynthesis
+            .getVoices()
+            .find((v) => v.localService && /^en[-_]/i.test(v.lang));
+          if (!voice) return ended(true);
+          const u = new SpeechSynthesisUtterance(phrase);
+          u.voice = voice;
+          u.lang = voice.lang;
+          u.onend = () => {
+            if (token === id) ended();
+          };
+          u.onerror = () => {
+            if (token === id) ended(true);
+          };
+          speechSynthesis.speak(u);
+        } catch (error) {
+          ended(true);
+        }
+      };
+      try {
+        if (window.speechSynthesis) speechSynthesis.getVoices();
+      } catch (error) {
+        /* Speech is optional. */
+      }
+      window.addEventListener('pagehide', stopVoice);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopVoice();
+      });
+      render();
+    </script>
+  </body>
+</html>
