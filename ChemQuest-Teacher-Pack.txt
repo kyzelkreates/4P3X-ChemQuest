@@ -1,0 +1,171 @@
+4P3X ChemQuest™ Community Edition | Three atoms, two shapes
+4P3X AI™ · Kyzel Kreates™
+Community Edition, Obsidian beta 4. Independent scientific review pending.
+Print pages 1 and 2 for pupils. Pages 3 and 4 contain guidance and answers.
+
+PAGE 1 OF 4    PUPIL SHEET 1
+
+Three atoms, two shapes
+
+Lesson 11  /  Straight or bent?     •     Counting recap from lesson 1
+
+Compare the atoms and bond angles in two molecules. Use the drawings below or open ChemQuest and choose Lessons, then 11.
+
+https://kyzelkreates.github.io/4P3X-ChemQuest/
+
+1. Count the atoms   (2 marks)
+
+H means hydrogen, C means carbon and O means oxygen. A small number after a symbol tells you how many atoms of that element there are. No number means one.
+
+Carbon dioxide (CO₂) and water (H₂O)
+
+Diagram. In CO₂ the two oxygen atoms sit on opposite sides of the carbon atom in a straight line. Two lines join each oxygen to carbon.
+
+Diagram. In H₂O one line joins oxygen to each hydrogen. The two lines make a V with oxygen at the vertex.
+
+Total atoms in CO₂
+
+[Write the total.]
+
+Total atoms in H₂O
+
+[Write the total.]
+
+2. Find the bond angles   (4 marks)
+
+Choose linear or bent for each model. Match the two angle values, 180° and about 104.5°, to the correct shapes. In the app, open Bond angle and model notes.
+
+CO₂   Shape __________    Angle __________
+
+H₂O   Shape __________    Angle __________
+
+3. Change your viewpoint   (2 marks)
+
+Tilt the water model or tip this sheet away from you. What can happen to the angle you see? Does the angle within the model change? Explain why.
+
+[Write your answer here.]
+
+PAGE 2 OF 4    PUPIL SHEET 2
+
+What the model shows
+
+Lessons 26, 7 and 10     •     Use the drawings on sheet 1
+
+4. Count more than one molecule   (2 marks)
+
+In 3H₂O the large 3 counts whole water molecules. In O₂ the small 2 counts oxygen atoms in one oxygen molecule. Show your working.
+
+a. How many hydrogen atoms are in three water molecules?
+
+[Write your answer here.]
+
+b. How many O₂ molecules contain four oxygen atoms in total?
+
+[Write your answer here.]
+
+5. Read a double bond   (2 marks)
+
+Look at the two formulas below. Two parallel lines joining the same pair of atoms mean one double bond. Each line represents a shared pair of electrons.
+
+In carbon dioxide, two lines join oxygen to carbon and two join carbon to the other oxygen. In an oxygen molecule, two lines join the two oxygen atoms.
+
+a. How many double bonds are there in one carbon dioxide molecule?
+
+[Write your answer here.]
+
+b. How many shared pairs are there in one oxygen molecule?
+
+[Write your answer here.]
+
+6. Account for the hidden pairs   (2 marks)
+
+For water and ammonia, count four pairs of electrons around the central atom. Each single bond uses one shared pair. The remaining pairs are lone pairs.
+
+a. Oxygen in water has two single bonds. How many lone pairs?
+
+[Write the number of lone pairs.]
+
+b. Nitrogen in ammonia has three single bonds. How many lone pairs?
+
+[Write the number of lone pairs.]
+
+PAGE 3 OF 4    TEACHER GUIDE
+
+Run the activity
+
+Suggested time  /  20 minutes     •     Work individually or in pairs
+
+Print pages 1 and 2 back to back for pupils. Keep pages 3 and 4 for staff. The questions work on paper. A browser adds the rotating models.
+
+https://kyzelkreates.github.io/4P3X-ChemQuest/
+
+What pupils should be able to do
+
+Use a formula to count atoms. Relate the positions of three nuclei to molecular shape. Explain why turning a model can change its appearance while its bond angles stay fixed.
+
+First 4 minutes   /   Predict
+
+Ask whether two molecules with three atoms must have the same shape. Let pupils predict before they look at the diagrams. Complete question 1.
+
+Next 8 minutes   /   Compare
+
+Open lesson 11. Switch between the models and try Turn and Tilt. Compare each view with the bond angle diagram. Complete questions 2 and 3. On paper, tilt sheet 1.
+
+Final 8 minutes   /   Explain
+
+Use sheet 2 for questions 4 to 6. Ask a partner to explain the difference between counting atoms and counting shared electron pairs. Mark out of 14 using page 4.
+
+For an offline lesson, open a saved copy of index.html in a current browser with JavaScript enabled. Try it first. With the model in focus, arrow keys rotate it and Enter cycles through the atoms. The text pack describes the diagrams.
+
+Feedback for adults
+
+Report the lesson number and a reference, or your browser and what happened. Leave out pupil data and identifying details. Independent scientific review is pending.
+
+Science review form
+
+https://github.com/kyzelkreates/4P3X-ChemQuest/issues/new?template=science.yml
+
+Device test form
+
+https://github.com/kyzelkreates/4P3X-ChemQuest/issues/new?template=device.yml
+
+Project issues
+
+https://github.com/kyzelkreates/4P3X-ChemQuest/issues
+
+PAGE 4 OF 4    TEACHER KEY
+
+Answers and reasoning
+
+14 marks     •     Award one mark per correct response unless stated
+
+1. Count the atoms   (2 marks)
+
+CO₂ has one carbon atom and two oxygen atoms, so three atoms in total. H₂O has two hydrogen atoms and one oxygen atom, also three in total.
+
+2. Find the bond angles   (4 marks)
+
+CO₂ is linear, with an angle of 180°. H₂O is bent, with an angle of about 104.5°. Award one mark for each shape and one for each matching angle.
+
+3. Change your viewpoint   (2 marks)
+
+The angle can look wider or narrower on a flat screen or a tilted sheet. The model angle stays the same because the whole model turns together. Accept a clear sketch or an equivalent explanation.
+
+4. Count more than one molecule   (2 marks)
+
+a. Three water molecules contain 3 × 2 = 6 hydrogen atoms.
+b. Each O₂ molecule contains two atoms, so 4 ÷ 2 = 2 oxygen molecules.
+
+5. Read a double bond   (2 marks)
+
+a. CO₂ has two double bonds, one from carbon to each oxygen.
+b. O₂ has one double bond, so it has two shared pairs of electrons.
+
+6. Account for the hidden pairs   (2 marks)
+
+a. Oxygen in H₂O has 4 − 2 = 2 lone pairs.
+b. Nitrogen in NH₃ has 4 − 3 = 1 lone pair. The model does not show lone pairs.
+
+Why do the shapes differ?
+
+In CO₂, two regions of bonding electrons around carbon point in opposite directions. In water, two lone pairs on oxygen help explain the bend. The model is a simplified illustration. Sizes and distances are approximate.

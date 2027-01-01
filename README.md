@@ -6,6 +6,8 @@
 
 **Water and carbon dioxide both have three atoms. Why is one bent and the other straight?** In lesson 11, turn the two models, then open the bond angle diagrams. See what changes when you tilt the model and what stays the same.
 
+**[Play ChemQuest now](https://kyzelkreates.github.io/4P3X-ChemQuest/)** · [Weekly mystery](https://github.com/kyzelkreates/4P3X-ChemQuest/discussions/3) · [Teacher pack](ChemQuest-Teacher-Pack.pdf)
+
 **[Download ChemQuest for offline use](https://github.com/kyzelkreates/4P3X-ChemQuest/releases/download/v1.0.0-beta.4/ChemQuest-Obsidian-beta4.html)** · [Watch the 60-second trailer](https://github.com/kyzelkreates/4P3X-ChemQuest/releases/download/v1.0.0-beta.4/ChemQuest-Trailer-60s.mp4) · [Release notes](https://github.com/kyzelkreates/4P3X-ChemQuest/releases/tag/v1.0.0-beta.4)
 
 All 30 lessons, 17 molecular models and 60 self-check questions fit in one free HTML file. No account, adverts or server required. All lessons are available from the start.
