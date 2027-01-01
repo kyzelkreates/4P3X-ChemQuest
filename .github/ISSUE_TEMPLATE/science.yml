@@ -1,0 +1,37 @@
+name: Science review
+description: Report science findings without personal information
+title: "[science] "
+body:
+  - type: markdown
+    attributes:
+      value: "Adult volunteers only. No pupil data, screenshots with names, device IDs or secrets."
+  - type: textarea
+    id: field0
+    attributes:
+      label: "Community version"
+    validations:
+      required: true
+  - type: textarea
+    id: field1
+    attributes:
+      label: "Lesson and model"
+    validations:
+      required: true
+  - type: textarea
+    id: field2
+    attributes:
+      label: "Claim or answer checked"
+    validations:
+      required: true
+  - type: textarea
+    id: field3
+    attributes:
+      label: "Finding and reasoning"
+    validations:
+      required: true
+  - type: textarea
+    id: field4
+    attributes:
+      label: "Reference and proposed correction"
+    validations:
+      required: true

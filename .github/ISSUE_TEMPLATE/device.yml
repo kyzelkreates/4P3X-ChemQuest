@@ -1,0 +1,37 @@
+name: Device test
+description: Report device findings without personal information
+title: "[device] "
+body:
+  - type: markdown
+    attributes:
+      value: "Adult volunteers only. No pupil data, screenshots with names, device IDs or secrets."
+  - type: textarea
+    id: field0
+    attributes:
+      label: "Community version"
+    validations:
+      required: true
+  - type: textarea
+    id: field1
+    attributes:
+      label: "Device class, OS and browser or WebView"
+    validations:
+      required: true
+  - type: textarea
+    id: field2
+    attributes:
+      label: "Offline steps and expected result"
+    validations:
+      required: true
+  - type: textarea
+    id: field3
+    attributes:
+      label: "Actual result and any untested steps"
+    validations:
+      required: true
+  - type: textarea
+    id: field4
+    attributes:
+      label: "Speech, accessibility and progress"
+    validations:
+      required: true
