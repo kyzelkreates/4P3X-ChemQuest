@@ -1,0 +1,10 @@
+<!-- 4P3X AI™ · Kyzel Kreates™ · SPDX-License-Identifier: MIT -->
+<resources>
+    <style name="CommunityObsidian" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#07080B</item>
+        <item name="android:statusBarColor">#07080B</item>
+        <item name="android:navigationBarColor">#07080B</item>
+        <item name="android:colorAccent">#C08DFF</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
